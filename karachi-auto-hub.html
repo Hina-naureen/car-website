@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karachi Auto Hub – Pakistan's #1 Car Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#060810;--bg2:#0a0f1e;--bg3:#0d1529;
+  --txt:#f5f7ff;--txt2:#c8d0e0;--txt3:#8896b3;
+  --gold:#c9a84c;--gold2:#e8c97a;
+  --green:#25d366;--red:#ef4444;--blue:#1e7fff;
+  --border:rgba(200,208,224,0.11);--border2:rgba(200,208,224,0.2);
+  --glass:rgba(255,255,255,0.045);--glass2:rgba(255,255,255,0.07);
+  --r:14px;
+}
+body.light{--bg:#f0f2fb;--bg2:#e4e8f5;--bg3:#dde2f2;--txt:#0d1529;--txt2:#334155;--txt3:#64748b;--border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.16);--glass:rgba(0,0,0,0.03);--glass2:rgba(0,0,0,0.055);}
+body.light header{background:rgba(240,242,251,0.97)!important;}
+body.light .car-card{background:#fff;}
+body.light .sbox{background:rgba(255,255,255,0.92);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.6;transition:background .3s,color .3s;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;border:none;outline:none;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes glow{0%,100%{box-shadow:0 0 18px rgba(201,168,76,.3)}50%{box-shadow:0 0 45px rgba(201,168,76,.65)}}
+
+/* TOPBAR */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:7px 0;font-size:12px;color:var(--txt3);}
+.tw{max-width:1380px;margin:0 auto;padding:0 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
+.tl{display:flex;gap:16px;align-items:center;}
+.tl span{display:flex;align-items:center;gap:5px;}
+.tl i{color:var(--gold);font-size:10px;}
+.tr{display:flex;gap:14px;align-items:center;}
+.tr a{display:flex;align-items:center;gap:5px;transition:color .2s;}
+.tr a:hover{color:var(--gold);}
+.twa{color:var(--green)!important;font-weight:600;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:900;background:rgba(6,8,16,0.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transition:background .3s;}
+.nw{max-width:1380px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:16px;height:65px;}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.lic{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--bg);}
+.lname{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:1px;color:var(--txt);line-height:1;}
+.ltag{font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+.navlinks{display:flex;gap:2px;flex:1;}
+.navlinks a{padding:7px 11px;border-radius:7px;font-size:13px;font-weight:500;color:var(--txt2);transition:.2s;white-space:nowrap;}
+.navlinks a:hover,.navlinks a.on{color:var(--gold);background:rgba(201,168,76,.08);}
+.nacts{display:flex;gap:8px;align-items:center;margin-left:auto;}
+.bsm{padding:8px 15px;border:1px solid var(--border2);border-radius:7px;font-size:12px;font-weight:600;color:var(--txt2);background:transparent;transition:.2s;display:flex;align-items:center;gap:5px;}
+.bsm:hover{border-color:var(--gold);color:var(--gold);}
+.bgold{padding:8px 18px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:7px;font-size:12px;font-weight:700;color:var(--bg);box-shadow:0 3px 12px rgba(201,168,76,.3);display:flex;align-items:center;gap:5px;transition:.3s;}
+.bgold:hover{transform:translateY(-2px);}
+.thbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:var(--txt3);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;flex-shrink:0;}
+.thbtn:hover{border-color:var(--gold);color:var(--gold);}
+.burger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:5px;}
+.burger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px;}
+
+/* MOBILE MENU */
+.mmenu{display:none;position:fixed;inset:0;background:rgba(6,8,16,.98);z-index:950;flex-direction:column;align-items:center;justify-content:center;gap:20px;transform:translateY(-100%);transition:.4s;}
+.mmenu.open{transform:translateY(0);}
+.mmenu a{font-size:22px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--txt2);}
+.mmenu a:hover{color:var(--gold);}
+.mmx{position:absolute;top:18px;right:18px;font-size:22px;color:var(--txt2);cursor:pointer;padding:8px;}
+
+/* NOTICE */
+.notice{background:linear-gradient(90deg,rgba(201,168,76,.1),rgba(30,127,255,.06),rgba(201,168,76,.1));border-bottom:1px solid rgba(201,168,76,.18);padding:8px 0;}
+.ninn{max-width:1380px;margin:0 auto;padding:0 18px;display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--txt2);}
+.ninn span{display:flex;align-items:center;gap:5px;}
+.ninn i{color:var(--gold);}
+
+.wrap{max-width:1380px;margin:0 auto;padding:0 18px;}
+section{padding:65px 0;}
+
+/* HERO */
+.hero{min-height:92vh;position:relative;display:flex;align-items:center;overflow:hidden;}
+.hbg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800&q=80') center/cover no-repeat;z-index:0;}
+.hov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,8,16,.95) 0%,rgba(6,8,16,.6) 55%,rgba(6,8,16,.88) 100%);z-index:1;}
+.hgl{position:absolute;inset:0;background-image:linear-gradient(rgba(200,208,224,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,208,224,.025) 1px,transparent 1px);background-size:50px 50px;z-index:2;}
+.hcont{position:relative;z-index:3;width:100%;padding:110px 0 70px;}
+.hbadge{display:inline-flex;align-items:center;gap:7px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.28);border-radius:50px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;animation:fadeIn .8s ease;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7vw,96px);line-height:.94;letter-spacing:2px;margin-bottom:18px;animation:fadeUp .8s ease .15s both;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hsub{font-size:clamp(14px,2vw,17px);color:var(--txt3);max-width:490px;font-weight:300;margin-bottom:32px;line-height:1.75;animation:fadeUp .8s ease .3s both;}
+.hstats{display:flex;gap:clamp(16px,3vw,36px);margin-bottom:40px;animation:fadeUp .8s ease .45s both;flex-wrap:wrap;}
+.snum{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,4vw,38px);color:var(--gold);line-height:1;}
+.slbl{font-size:11px;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;}
+
+/* SEARCH */
+.sbox{background:var(--glass2);backdrop-filter:blur(18px);border:1px solid var(--border2);border-radius:18px;padding:22px 24px;max-width:920px;animation:fadeUp .8s ease .55s both;box-shadow:0 20px 70px rgba(0,0,0,.5);}
+.stabs{display:flex;gap:3px;margin-bottom:18px;background:rgba(0,0,0,.28);border-radius:8px;padding:3px;width:fit-content;}
+.stab{padding:6px 16px;border-radius:6px;font-size:12px;font-weight:600;color:var(--txt3);background:transparent;transition:.2s;cursor:pointer;}
+.stab.on{background:var(--gold);color:var(--bg);}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:9px;}
+.sg2{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px;}
+.sf label{font-size:10px;color:var(--txt3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;display:block;}
+.sf select{width:100%;background:rgba(0,0,0,.38);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-family:inherit;font-size:13px;color:var(--txt);transition:.18s;appearance:none;}
+.sf select:focus{border-color:var(--gold);outline:none;}
+.sf select option{background:var(--bg3);color:var(--txt);}
+.sbns{display:flex;gap:9px;flex-wrap:wrap;}
+.ssrch{flex:1;min-width:130px;padding:11px 20px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;font-size:14px;font-weight:700;color:var(--bg);display:flex;align-items:center;justify-content:center;gap:7px;transition:.3s;box-shadow:0 4px 16px rgba(201,168,76,.32);}
+.ssrch:hover{transform:translateY(-2px);}
+.sclr{padding:11px 16px;border:1px solid var(--border2);border-radius:8px;font-size:12px;color:var(--txt3);background:transparent;font-family:inherit;transition:.2s;display:flex;align-items:center;gap:5px;}
+.sclr:hover{border-color:var(--red);color:var(--red);}
+
+/* SECTION */
+.sey{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:9px;display:flex;align-items:center;gap:8px;}
+.sey::before,.sey::after{content:'';height:1px;width:32px;background:var(--gold);opacity:.35;}
+.stitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4vw,52px);line-height:1;letter-spacing:1px;}
+.stitle em{color:var(--gold);font-style:normal;}
+.ssub{font-size:14px;color:var(--txt3);margin-top:9px;max-width:470px;}
+.srow{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;gap:14px;flex-wrap:wrap;}
+.va{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--gold);border:1px solid rgba(201,168,76,.28);border-radius:7px;padding:9px 17px;transition:.2s;}
+.va:hover{background:rgba(201,168,76,.07);}
+
+/* FILTER TABS */
+.ftabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px;}
+.ftab{padding:7px 16px;border:1px solid var(--border2);border-radius:20px;font-size:12px;font-weight:600;color:var(--txt3);background:transparent;cursor:pointer;transition:.2s;}
+.ftab.on,.ftab:hover{background:var(--gold);color:var(--bg);border-color:var(--gold);}
+
+/* BRANDS */
+.brow{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;}
+.bcard{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:9px;transition:.3s;cursor:pointer;}
+.bcard:hover{border-color:rgba(201,168,76,.38);transform:translateY(-4px);}
+.blogo{width:50px;height:50px;border-radius:50%;background:#fff;border:2px solid var(--border2);overflow:hidden;display:flex;align-items:center;justify-content:center;transition:.3s;}
+.blogo img{width:80%;height:80%;object-fit:contain;}
+.bcard:hover .blogo{border-color:var(--gold);}
+.bnm{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--txt2);text-transform:uppercase;}
+.bct{font-size:10px;color:var(--txt3);}
+
+/* CAR GRID */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.ccard{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);cursor:pointer;}
+.ccard:hover{transform:translateY(-7px);border-color:rgba(201,168,76,.28);box-shadow:0 18px 50px rgba(0,0,0,.52);}
+
+/* CAR IMAGE */
+.cimg{position:relative;height:190px;overflow:hidden;background:var(--bg3);}
+.cimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.ccard:hover .cimg img{transform:scale(1.06);}
+.cbdg{position:absolute;top:9px;left:9px;padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;text-transform:uppercase;}
+.bn{background:var(--gold);color:var(--bg);}
+.bu{background:#22c55e;color:#fff;}
+.bh{background:var(--red);color:#fff;}
+.bf2{background:var(--blue);color:#fff;}
+.chrt{position:absolute;top:9px;right:9px;width:32px;height:32px;background:rgba(0,0,0,.52);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--txt2);transition:.2s;cursor:pointer;}
+.chrt:hover,.chrt.liked{color:var(--red);}
+.cpc{position:absolute;bottom:7px;right:8px;background:rgba(0,0,0,.62);border-radius:5px;padding:2px 7px;font-size:10px;color:#fff;display:flex;align-items:center;gap:3px;}
+.cbody{padding:16px;}
+.csel{display:flex;align-items:center;gap:7px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.sav{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#0055cc);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:#fff;}
+.snm{font-size:12px;font-weight:600;}
+.stp{font-size:10px;color:var(--txt3);}
+.sver{font-size:10px;color:#22c55e;display:flex;align-items:center;gap:2px;margin-left:auto;}
+.cnm{font-size:16px;font-weight:700;margin-bottom:2px;line-height:1.2;}
+.cvar{font-size:11px;color:var(--txt3);margin-bottom:10px;}
+.cprc{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--gold);margin-bottom:10px;line-height:1;}
+.cspc{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px;padding:10px;background:var(--glass);border-radius:8px;border:1px solid var(--border);}
+.sm{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt3);}
+.sm i{color:var(--gold);font-size:10px;width:11px;}
+.cloc{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt3);margin-bottom:12px;}
+.cloc i{color:var(--blue);}
+.cacts{display:flex;gap:6px;}
+.cwa{flex:1;padding:8px;background:rgba(37,211,102,.09);border:1px solid rgba(37,211,102,.25);border-radius:7px;font-size:11px;font-weight:600;color:var(--green);display:flex;align-items:center;justify-content:center;gap:4px;transition:.2s;font-family:inherit;}
+.cwa:hover{background:rgba(37,211,102,.18);}
+.cvw{flex:1;padding:8px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);border-radius:7px;font-size:11px;font-weight:600;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:4px;transition:.2s;font-family:inherit;}
+.cvw:hover{background:rgba(201,168,76,.15);}
+.nores{grid-column:1/-1;text-align:center;padding:55px 20px;}
+.nores i{font-size:44px;color:var(--txt3);margin-bottom:14px;display:block;}
+
+/* OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9000;display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.mbox{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);width:100%;max-width:820px;max-height:91vh;overflow-y:auto;transform:translateY(24px);transition:transform .3s;position:relative;}
+.overlay.open .mbox{transform:translateY(0);}
+.mx{position:absolute;top:12px;right:12px;width:34px;height:34px;background:rgba(0,0,0,.42);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--txt2);cursor:pointer;z-index:5;border:none;transition:.2s;}
+.mx:hover{background:rgba(239,68,68,.35);color:#fff;}
+
+/* GALLERY */
+.garea{position:relative;background:#000;}
+.gmain{width:100%;height:clamp(210px,38vw,360px);object-fit:cover;display:block;}
+.garr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;background:rgba(0,0,0,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;cursor:pointer;transition:.2s;border:none;z-index:4;}
+.garr:hover{background:var(--gold);color:var(--bg);}
+.garr.prev{left:9px;}.garr.next{right:9px;}
+.gtag{position:absolute;bottom:68px;left:11px;background:rgba(0,0,0,.66);border-radius:5px;padding:2px 9px;font-size:10px;color:#fff;pointer-events:none;}
+.gthmbs{display:flex;gap:5px;padding:8px 10px;background:rgba(0,0,0,.65);overflow-x:auto;}
+.gthmbs::-webkit-scrollbar{height:3px;}
+.gthmbs::-webkit-scrollbar-thumb{background:var(--gold);}
+.gth{width:72px;height:52px;object-fit:cover;border-radius:5px;cursor:pointer;opacity:.5;transition:.2s;border:2px solid transparent;flex-shrink:0;}
+.gth.on,.gth:hover{opacity:1;border-color:var(--gold);}
+
+/* MODAL BODY */
+.mbdy{padding:20px;}
+.mhd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.mtitle{font-size:clamp(16px,3vw,22px);font-weight:800;line-height:1.2;}
+.mvar{font-size:12px;color:var(--txt3);margin-top:3px;}
+.mprc{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,38px);color:var(--gold);line-height:1;text-align:right;flex-shrink:0;}
+.mspcs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0;}
+.mspc{background:rgba(0,0,0,.26);border:1px solid var(--border);border-radius:8px;padding:11px;text-align:center;}
+.mspc i{color:var(--gold);font-size:15px;margin-bottom:4px;display:block;}
+.mspc-l{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.7px;}
+.mspc-v{font-size:12px;font-weight:700;margin-top:3px;}
+.mdesc{font-size:13px;color:var(--txt3);line-height:1.7;margin-bottom:14px;padding:12px;background:rgba(0,0,0,.18);border-radius:9px;border-left:3px solid var(--gold);}
+.mfeats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;}
+.mfeat{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);border-radius:4px;padding:3px 9px;font-size:10px;color:var(--gold);}
+.minf{font-size:11px;color:var(--txt3);margin-bottom:3px;display:flex;align-items:center;gap:5px;}
+.minf i{color:var(--blue);}
+.macts{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;}
+.macts a{flex:1;min-width:110px;padding:12px;border-radius:8px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;transition:.3s;text-decoration:none;}
+.awa{background:linear-gradient(135deg,#25d366,#1db954);color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.28);}
+.awa:hover{transform:translateY(-2px);}
+.atd{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);}
+.atd:hover{transform:translateY(-2px);}
+.acl{background:rgba(30,127,255,.1);border:1px solid rgba(30,127,255,.28);color:var(--blue);}
+
+/* FINANCING */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+.fbox{background:var(--glass);border:1px solid var(--border2);border-radius:var(--r);padding:28px;}
+.ff label{font-size:10px;color:var(--txt3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;}
+.ff{margin-bottom:16px;}
+.ff input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;outline:none;cursor:pointer;background:rgba(200,208,224,.1);}
+.ff input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--gold);border-radius:50%;box-shadow:0 0 9px rgba(201,168,76,.42);}
+.fv{text-align:right;font-size:12px;color:var(--gold);font-weight:700;margin-top:4px;}
+.fres{background:linear-gradient(135deg,rgba(201,168,76,.11),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.28);border-radius:11px;padding:20px;text-align:center;margin-top:18px;}
+.femi{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,5vw,48px);color:var(--gold);line-height:1;}
+.femi span{font-family:'Outfit',sans-serif;font-size:13px;color:var(--txt3);}
+.subbtn{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;font-size:14px;font-weight:700;color:var(--bg);display:flex;align-items:center;justify-content:center;gap:7px;transition:.3s;font-family:inherit;margin-top:14px;}
+.subbtn:hover{transform:translateY(-2px);}
+
+/* COMPARISON */
+.ctbl{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;overflow-x:auto;}
+.chdr{display:grid;grid-template-columns:150px repeat(3,1fr);background:rgba(0,0,0,.28);border-bottom:1px solid var(--border);}
+.chdr>div{padding:16px;text-align:center;font-weight:700;font-size:12px;}
+.chdr>div:first-child{text-align:left;font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;}
+.crow{display:grid;grid-template-columns:150px repeat(3,1fr);border-bottom:1px solid var(--border);}
+.crow:last-child{border-bottom:none;}
+.crow:hover{background:rgba(255,255,255,.02);}
+.crow>div{padding:11px 14px;font-size:12px;text-align:center;display:flex;align-items:center;justify-content:center;}
+.crow>div:first-child{text-align:left;justify-content:flex-start;color:var(--txt3);font-weight:600;font-size:10px;text-transform:uppercase;}
+.cg{color:#22c55e;}.cm2{color:var(--gold);}.cr{color:var(--red);}
+
+/* TESTIMONIALS */
+.testgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.testcard{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:24px;transition:.3s;}
+.testcard:hover{border-color:var(--border2);transform:translateY(-3px);}
+.tq{font-size:38px;color:rgba(201,168,76,.18);font-family:Georgia,serif;line-height:1;margin-bottom:12px;}
+.tt{font-size:13px;color:var(--txt2);line-height:1.7;margin-bottom:16px;font-weight:300;}
+.tau{display:flex;align-items:center;gap:10px;}
+.tav{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;color:#fff;}
+.tnm{font-size:13px;font-weight:700;}
+.tdt{font-size:11px;color:var(--txt3);}
+.stars{color:var(--gold);font-size:11px;margin-top:3px;}
+
+/* CONTACT */
+.contgrid{display:grid;grid-template-columns:1fr 1fr;gap:45px;}
+.ci{display:flex;gap:12px;align-items:flex-start;margin-bottom:20px;}
+.cico{width:42px;height:42px;background:rgba(201,168,76,.09);border:1px solid rgba(201,168,76,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gold);flex-shrink:0;}
+.clbl{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:2px;}
+.cval{font-size:14px;font-weight:600;}
+.cform{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:28px;}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.fs{grid-column:span 2;}
+.cf label{font-size:10px;color:var(--txt3);font-weight:600;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:5px;}
+.cf input,.cf select,.cf textarea{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:8px;padding:10px 13px;font-family:inherit;font-size:13px;color:var(--txt);transition:.2s;resize:none;}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--gold);outline:none;}
+.cf textarea{height:82px;}
+
+/* LOGIN MODAL */
+.lbox{max-width:400px;}
+.mtabs{display:flex;gap:3px;background:rgba(0,0,0,.28);border-radius:8px;padding:3px;margin-bottom:18px;}
+.mtab{flex:1;padding:8px;border-radius:6px;font-size:13px;font-weight:600;color:var(--txt3);background:transparent;transition:.2s;font-family:inherit;border:none;cursor:pointer;}
+.mtab.on{background:var(--gold);color:var(--bg);}
+
+/* CHATBOT */
+.cfab{position:fixed;bottom:24px;right:24px;z-index:8000;width:56px;height:56px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--bg);box-shadow:0 7px 22px rgba(201,168,76,.48);cursor:pointer;border:none;animation:glow 3s ease-in-out infinite;transition:.3s;}
+.cfab:hover{transform:scale(1.1);}
+.cwin{position:fixed;bottom:92px;right:24px;z-index:8000;width:360px;height:520px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);box-shadow:0 18px 65px rgba(0,0,0,.72);display:flex;flex-direction:column;overflow:hidden;transform:scale(0) translateY(14px);transform-origin:bottom right;transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0;pointer-events:none;}
+.cwin.on{transform:scale(1) translateY(0);opacity:1;pointer-events:all;}
+.chd{background:linear-gradient(135deg,#111d3c,var(--bg2));padding:13px 16px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.cav2{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--bg);flex-shrink:0;}
+.cnm2{font-size:13px;font-weight:700;}
+.cst{font-size:11px;color:#22c55e;display:flex;align-items:center;gap:4px;}
+.cst::before{content:'';width:5px;height:5px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;}
+.cx{margin-left:auto;font-size:16px;color:var(--txt3);cursor:pointer;transition:.2s;padding:3px;}
+.cx:hover{color:var(--txt);}
+.cmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.cmsg{max-width:82%;animation:fadeUp .3s ease;}
+.cmsg.bot{align-self:flex-start;}
+.cmsg.usr{align-self:flex-end;}
+.cbub{padding:10px 13px;border-radius:13px;font-size:12px;line-height:1.5;}
+.cmsg.bot .cbub{background:var(--glass2);border:1px solid var(--border);border-bottom-left-radius:3px;color:var(--txt);}
+.cmsg.usr .cbub{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);font-weight:600;border-bottom-right-radius:3px;}
+.ct{font-size:9px;color:var(--txt3);margin-top:3px;}
+.cmsg.usr .ct{text-align:right;}
+.qr{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.qrb{padding:4px 9px;background:transparent;border:1px solid var(--border2);border-radius:16px;font-size:11px;color:var(--txt2);cursor:pointer;transition:.2s;font-family:inherit;}
+.qrb:hover{border-color:var(--gold);color:var(--gold);}
+.cinr{padding:11px 13px;border-top:1px solid var(--border);display:flex;gap:7px;flex-shrink:0;background:rgba(0,0,0,.16);}
+.cinp{flex:1;background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-family:inherit;font-size:12px;color:var(--txt);outline:none;transition:.2s;}
+.cinp:focus{border-color:var(--gold);}
+.csnd{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--bg);cursor:pointer;border:none;flex-shrink:0;}
+.typing{display:inline-flex;gap:3px;align-items:center;}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:pulse 1.2s ease-in-out infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}
+.typing span:nth-child(3){animation-delay:.4s;}
+
+/* SCROLL TOP */
+.stbtn{position:fixed;bottom:92px;right:92px;z-index:7000;width:42px;height:42px;background:rgba(10,15,30,.9);border:1px solid var(--border2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--txt2);cursor:pointer;opacity:0;pointer-events:none;transition:.2s;}
+.stbtn.show{opacity:1;pointer-events:all;}
+.stbtn:hover{color:var(--gold);border-color:var(--gold);}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:52px 0 0;}
+.fgrd{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.fbrand p{font-size:13px;color:var(--txt3);line-height:1.8;margin:13px 0 18px;max-width:250px;}
+.fsoc{display:flex;gap:7px;}
+.fsb{width:34px;height:34px;border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--txt3);transition:.2s;}
+.fsb:hover{border-color:var(--gold);color:var(--gold);}
+.fcol h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--txt2);margin-bottom:14px;}
+.fcol ul{display:flex;flex-direction:column;gap:8px;}
+.fcol ul li a{font-size:13px;color:var(--txt3);transition:.2s;display:flex;align-items:center;gap:5px;}
+.fcol ul li a::before{content:'';width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.45;flex-shrink:0;}
+.fcol ul li a:hover{color:var(--gold);}
+.fbot{border-top:1px solid var(--border);padding:16px 0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--txt3);flex-wrap:wrap;gap:9px;}
+.fbl{display:flex;gap:16px;}
+.fbl a{color:var(--txt3);transition:.2s;}
+.fbl a:hover{color:var(--gold);}
+.srbanner{margin-bottom:18px;padding:12px 16px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);border-radius:9px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--gold);}
+
+/* RESPONSIVE */
+@media(max-width:1200px){.brow{grid-template-columns:repeat(4,1fr);}.chdr,.crow{grid-template-columns:120px repeat(3,1fr);}}
+@media(max-width:1024px){.navlinks{display:none;}.burger{display:flex;}.fgrid{grid-template-columns:1fr;}.contgrid{grid-template-columns:1fr;}.fgrd{grid-template-columns:1fr 1fr;}.testgrid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.tl{display:none;}.sg{grid-template-columns:1fr 1fr;}.sg2{grid-template-columns:1fr 1fr;}.brow{grid-template-columns:repeat(4,1fr);}.testgrid{grid-column:span 1;display:block;}.testcard{margin-bottom:14px;}.chdr,.crow{grid-template-columns:80px repeat(3,1fr);}.mspcs{grid-template-columns:repeat(2,1fr);}.cwin{width:calc(100vw - 26px);right:13px;}.fgrd{grid-template-columns:1fr;}}
+@media(max-width:560px){.sg{grid-template-columns:1fr;}.sg2{grid-template-columns:1fr;}.cgrid{grid-template-columns:1fr;}.brow{grid-template-columns:repeat(3,1fr);}.macts{flex-direction:column;}.macts a{min-width:unset;}.fg{grid-template-columns:1fr;}.fs{grid-column:span 1;}.testgrid{grid-template-columns:1fr;}}
+@media(max-width:380px){.brow{grid-template-columns:repeat(2,1fr);}.wrap{padding:0 12px;}.sbox{padding:16px 14px;}.mbdy{padding:14px;}}
+</style>
+</head>
+<body>
+<!-- TOPBAR -->
+<div class="topbar"><div class="tw">
+  <div class="tl">
+    <span><i class="fas fa-map-marker-alt"></i>Karachi, Pakistan</span>
+    <span><i class="fas fa-clock"></i>Mon–Sat 9AM–7PM</span>
+    <span><i class="fas fa-phone"></i>+92-302-2918861</span>
+  </div>
+  <div class="tr">
+    <a href="https://wa.me/923022918861" target="_blank" class="twa"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+    <a href="#" onclick="openOv('loginOv')"><i class="fas fa-user"></i>Sign In</a>
+  </div>
+</div></div>
+
+<!-- HEADER -->
+<header><div class="nw">
+  <div class="logo"><div class="lic"><i class="fas fa-car"></i></div><div><div class="lname">Karachi Auto Hub</div><div class="ltag">Pakistan's #1 Car Market</div></div></div>
+  <div class="navlinks">
+    <a href="#home" class="on">Home</a>
+    <a href="#cars">All Cars</a>
+    <a href="#new-cars">New Cars</a>
+    <a href="#used-cars">Used Cars</a>
+    <a href="#financing">Financing</a>
+    <a href="#compare">Compare</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nacts">
+    <button class="thbtn" id="thbtn" onclick="toggleTheme()" title="Toggle Theme"><i class="fas fa-sun"></i></button>
+    <button class="bsm" onclick="openOv('loginOv')"><i class="fas fa-user"></i>Login</button>
+    <button class="bgold" onclick="openOv('loginOv')"><i class="fas fa-plus"></i>List Car</button>
+  </div>
+  <div class="burger" onclick="openMM()"><span></span><span></span><span></span></div>
+</div></header>
+
+<!-- MOBILE MENU -->
+<div class="mmenu" id="mmenu" style="display:none">
+  <div class="mmx" onclick="closeMM()"><i class="fas fa-times"></i></div>
+  <a href="#home" onclick="closeMM()">Home</a>
+  <a href="#cars" onclick="closeMM()">All Cars</a>
+  <a href="#new-cars" onclick="closeMM()">New Cars</a>
+  <a href="#used-cars" onclick="closeMM()">Used Cars</a>
+  <a href="#financing" onclick="closeMM()">Financing</a>
+  <a href="#contact" onclick="closeMM()">Contact</a>
+  <button onclick="toggleTheme();closeMM();" style="background:var(--gold);color:var(--bg);border:none;border-radius:8px;padding:10px 24px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px"><i class="fas fa-adjust"></i> Toggle Theme</button>
+</div>
+
+<!-- NOTICE -->
+<div class="notice"><div class="ninn">
+  <span><i class="fas fa-star"></i>5,000+ Verified Cars</span>
+  <span><i class="fas fa-shield-alt"></i>100% Verified Sellers</span>
+  <span><i class="fas fa-percent"></i>EMI from PKR 15,000/month</span>
+  <span><i class="fas fa-car"></i>Free Test Drive</span>
+  <span><i class="fas fa-bolt"></i>Instant WhatsApp Inquiry</span>
+</div></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hbg"></div><div class="hov"></div><div class="hgl"></div>
+  <div class="wrap hcont">
+    <div class="hbadge"><i class="fas fa-crown"></i>Karachi's #1 Auto Marketplace 2024</div>
+    <h1>FIND YOUR<br><em>PERFECT</em><br>DRIVE</h1>
+    <p class="hsub">Discover 5,000+ cars in Karachi. Buy and finance with confidence on Pakistan's most trusted auto platform.</p>
+    <div class="hstats">
+      <div><div class="snum">5K+</div><div class="slbl">Cars Listed</div></div>
+      <div><div class="snum">1.2K+</div><div class="slbl">Verified Sellers</div></div>
+      <div><div class="snum">15K+</div><div class="slbl">Happy Buyers</div></div>
+      <div><div class="snum">50+</div><div class="slbl">Car Models</div></div>
+    </div>
+    <div class="sbox">
+      <div class="stabs">
+        <button class="stab on" onclick="stb(this)">All Cars</button>
+        <button class="stab" onclick="stb(this)">New Cars</button>
+        <button class="stab" onclick="stb(this)">Used Cars</button>
+      </div>
+      <div class="sg">
+        <div class="sf"><label>Make</label><select id="sm"><option value="">All Makes</option><option>Toyota</option><option>Honda</option><option>Suzuki</option><option>Kia</option><option>Hyundai</option><option>MG</option><option>Changan</option><option>Haval</option><option>Proton</option></select></div>
+        <div class="sf"><label>Model</label><select id="smd"><option value="">All Models</option><option>Corolla</option><option>Yaris</option><option>Fortuner</option><option>Hilux</option><option>Prius</option><option>Civic</option><option>City</option><option>BR-V</option><option>Alto</option><option>Cultus</option><option>Swift</option><option>WagonR</option><option>Bolan</option><option>Sportage</option><option>Picanto</option><option>Tucson</option><option>Elantra</option><option>MG HS</option><option>MG ZS</option><option>Alsvin</option><option>X70</option><option>H6</option><option>Saga</option></select></div>
+        <div class="sf"><label>Year</label><select id="sy"><option value="">Any Year</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option value="old">2019 &amp; Older</option></select></div>
+        <div class="sf"><label>Budget</label><select id="sb"><option value="">Any Price</option><option value="0-1500000">Under 15L</option><option value="1500000-2500000">15L–25L</option><option value="2500000-4000000">25L–40L</option><option value="4000000-6000000">40L–60L</option><option value="6000000-9000000">60L–90L</option><option value="9000000-999999999">90L+</option></select></div>
+      </div>
+      <div class="sg2">
+        <div class="sf"><label>Fuel</label><select id="sf2"><option value="">Any</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></div>
+        <div class="sf"><label>Transmission</label><select id="st"><option value="">Any</option><option>Automatic</option><option>Manual</option><option>CVT</option><option>AGS</option></select></div>
+        <div class="sf"><label>Condition</label><select id="sc"><option value="">Any</option><option value="new">New</option><option value="used">Used</option></select></div>
+      </div>
+      <div class="sbns">
+        <button class="ssrch" onclick="doSearch()"><i class="fas fa-search"></i>Search Cars</button>
+        <button class="sclr" onclick="clearSearch()"><i class="fas fa-times"></i>Clear</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:55px 0">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="sey" style="justify-content:center">Popular Brands</div>
+      <div class="stitle">SHOP BY <em>BRAND</em></div>
+    </div>
+    <div class="brow">
+      <div class="bcard" onclick="bFilter('Toyota')"><div class="blogo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Toyota_carlogo.svg/200px-Toyota_carlogo.svg.png" alt="Toyota"></div><div class="bnm">Toyota</div><div class="bct">18 Models</div></div>
+      <div class="bcard" onclick="bFilter('Honda')"><div class="blogo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Honda_Logo.svg/200px-Honda_Logo.svg.png" alt="Honda"></div><div class="bnm">Honda</div><div class="bct">10 Models</div></div>
+      <div class="bcard" onclick="bFilter('Suzuki')"><div class="blogo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Suzuki_logo_2.svg/200px-Suzuki_logo_2.svg.png" alt="Suzuki"></div><div class="bnm">Suzuki</div><div class="bct">12 Models</div></div>
+      <div class="bcard" onclick="bFilter('Kia')"><div class="blogo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Kia-logo.svg/200px-Kia-logo.svg.png" alt="Kia"></div><div class="bnm">Kia</div><div class="bct">6 Models</div></div>
+      <div class="bcard" onclick="bFilter('Hyundai')"><div class="blogo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Hyundai_logo.svg/200px-Hyundai_logo.svg.png" alt="Hyundai"></div><div class="bnm">Hyundai</div><div class="bct">6 Models</div></div>
+      <div class="bcard" onclick="bFilter('MG')"><div class="blogo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/MG_logo.svg/200px-MG_logo.svg.png" alt="MG"></div><div class="bnm">MG</div><div class="bct">4 Models</div></div>
+      <div class="bcard" onclick="bFilter('Changan')"><div class="blogo" style="background:#111"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Changan_logo.svg/200px-Changan_logo.svg.png" alt="Changan"></div><div class="bnm">Changan</div><div class="bct">4 Models</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL CARS -->
+<section id="cars" style="background:linear-gradient(180deg,var(--bg) 0%,var(--bg3) 60%,var(--bg) 100%)">
+  <div class="wrap">
+    <div class="srow">
+      <div><div class="sey">All Listings</div><div class="stitle">CARS IN <em>KARACHI</em></div><div class="ssub">Browse 30+ available cars — new, used & certified.</div></div>
+      <a href="#" class="va">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="ftabs" id="ftabs">
+      <button class="ftab on" onclick="catF('all',this)">All</button>
+      <button class="ftab" onclick="catF('toyota',this)">Toyota</button>
+      <button class="ftab" onclick="catF('honda',this)">Honda</button>
+      <button class="ftab" onclick="catF('suzuki',this)">Suzuki</button>
+      <button class="ftab" onclick="catF('kia',this)">Kia</button>
+      <button class="ftab" onclick="catF('hyundai',this)">Hyundai</button>
+      <button class="ftab" onclick="catF('mg',this)">MG</button>
+      <button class="ftab" onclick="catF('changan',this)">Changan</button>
+      <button class="ftab" onclick="catF('other',this)">Others</button>
+    </div>
+    <div id="srb" style="display:none" class="srbanner"></div>
+    <div class="cgrid" id="allG"></div>
+  </div>
+</section>
+
+<!-- NEW CARS -->
+<section id="new-cars" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="srow"><div><div class="sey">Zero Mileage</div><div class="stitle">BRAND NEW <em>2024</em></div><div class="ssub">Latest models from authorized dealers in Karachi.</div></div><a href="#" class="va">All New <i class="fas fa-arrow-right"></i></a></div>
+    <div class="cgrid" id="newG"></div>
+  </div>
+</section>
+
+<!-- USED CARS -->
+<section id="used-cars" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="srow"><div><div class="sey">Pre-Owned</div><div class="stitle">USED CARS <em>KARACHI</em></div><div class="ssub">Inspected, verified and priced to sell fast.</div></div><a href="#" class="va">All Used <i class="fas fa-arrow-right"></i></a></div>
+    <div class="cgrid" id="usedG"></div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="compare" style="background:var(--bg2)">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:36px"><div class="sey" style="justify-content:center">Side by Side</div><div class="stitle">CAR <em>COMPARISON</em></div></div>
+    <div class="ctbl">
+      <div class="chdr"><div>Spec</div><div><div style="font-size:12px;font-weight:700">Toyota Corolla</div><div style="font-size:15px;color:var(--gold);font-family:'Bebas Neue',sans-serif">PKR 58–67L</div></div><div><div style="font-size:12px;font-weight:700">Honda Civic</div><div style="font-size:15px;color:var(--gold);font-family:'Bebas Neue',sans-serif">PKR 70–79L</div></div><div><div style="font-size:12px;font-weight:700">Kia Sportage</div><div style="font-size:15px;color:var(--gold);font-family:'Bebas Neue',sans-serif">PKR 78–94L</div></div></div>
+      <div class="crow"><div>Engine</div><div>1600–2000cc</div><div>1500cc Turbo</div><div>2000cc Turbo</div></div>
+      <div class="crow"><div>Power</div><div class="cm2">140 HP</div><div class="cg">177 HP</div><div class="cg">236 HP</div></div>
+      <div class="crow"><div>Transmission</div><div>CVT Auto</div><div>CVT</div><div>8-Spd Auto</div></div>
+      <div class="crow"><div>Fuel Economy</div><div class="cg">12–14 km/L</div><div class="cm2">10–12 km/L</div><div class="cr">9–11 km/L</div></div>
+      <div class="crow"><div>Warranty</div><div class="cm2">3 Years</div><div class="cg">5 Years</div><div class="cg">5 Years</div></div>
+      <div class="crow"><div>Safety</div><div class="cm2">⭐⭐⭐</div><div class="cg">⭐⭐⭐⭐</div><div class="cg">⭐⭐⭐⭐⭐</div></div>
+      <div class="crow"><div>Resale</div><div class="cg">Excellent</div><div class="cg">Very Good</div><div class="cm2">Good</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCING -->
+<section id="financing" style="background:var(--bg)">
+  <div class="wrap"><div class="fgrid">
+    <div>
+      <div class="sey">Easy Installments</div>
+      <div class="stitle">AUTO <em>FINANCING</em><br>CALCULATOR</div>
+      <p style="color:var(--txt3);margin:16px 0;font-size:14px;line-height:1.8">Calculate your monthly EMI instantly. We partner with HBL, MCB, Meezan Bank &amp; Bank Alfalah.</p>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-top:18px">
+        <div style="display:flex;gap:9px;align-items:center;font-size:13px;color:var(--txt3)"><i class="fas fa-check-circle" style="color:var(--gold)"></i>Loans PKR 5 Lakh to 1 Crore</div>
+        <div style="display:flex;gap:9px;align-items:center;font-size:13px;color:var(--txt3)"><i class="fas fa-check-circle" style="color:var(--gold)"></i>Tenure 1 to 5 Years</div>
+        <div style="display:flex;gap:9px;align-items:center;font-size:13px;color:var(--txt3)"><i class="fas fa-check-circle" style="color:var(--gold)"></i>Rate from 13% per annum</div>
+        <div style="display:flex;gap:9px;align-items:center;font-size:13px;color:var(--txt3)"><i class="fas fa-check-circle" style="color:var(--gold)"></i>48-hour approval process</div>
+        <div style="display:flex;gap:9px;align-items:center;font-size:13px;color:var(--txt3)"><i class="fas fa-check-circle" style="color:var(--gold)"></i>Islamic finance available</div>
+      </div>
+    </div>
+    <div class="fbox">
+      <div style="font-size:16px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:7px"><i class="fas fa-calculator" style="color:var(--gold)"></i>EMI Calculator</div>
+      <div class="ff"><label>Car Price (PKR)</label><input type="range" id="fp" min="500000" max="15000000" step="100000" value="3500000" oninput="calcE()"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--txt3);margin-top:3px"><span>5L</span><span>1.5Cr</span></div><div class="fv" id="fpv">PKR 35,00,000</div></div>
+      <div class="ff"><label>Down Payment (%)</label><input type="range" id="fd" min="10" max="50" step="5" value="20" oninput="calcE()"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--txt3);margin-top:3px"><span>10%</span><span>50%</span></div><div class="fv" id="fdv">20%</div></div>
+      <div class="ff"><label>Tenure (Years)</label><input type="range" id="ft" min="1" max="5" step="1" value="3" oninput="calcE()"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--txt3);margin-top:3px"><span>1 Yr</span><span>5 Yrs</span></div><div class="fv" id="ftv">3 Years</div></div>
+      <div class="ff"><label>Interest Rate (% p.a.)</label><input type="range" id="fi" min="13" max="22" step="0.5" value="15" oninput="calcE()"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--txt3);margin-top:3px"><span>13%</span><span>22%</span></div><div class="fv" id="fiv">15%</div></div>
+      <div class="fres"><div style="font-size:12px;color:var(--txt3);margin-bottom:4px">Estimated Monthly Payment</div><div class="femi" id="emiV">PKR 0 <span>/ month</span></div><div style="font-size:10px;color:var(--txt3);margin-top:5px;opacity:.7">*Indicative only. Actual rates vary.</div></div>
+      <button class="subbtn" onclick="applyF()"><i class="fab fa-whatsapp"></i>Apply via WhatsApp</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:36px"><div class="sey" style="justify-content:center">Real Reviews</div><div class="stitle">CUSTOMER <em>TESTIMONIALS</em></div></div>
+    <div class="testgrid">
+      <div class="testcard"><div class="tq">"</div><p class="tt">Found my Toyota Corolla Altis within 2 days at amazing price. Seller was verified and process completely smooth. Karachi Auto Hub is the real deal!</p><div class="tau"><div class="tav">AK</div><div><div class="tnm">Ahmed Khan</div><div class="tdt">Bought Corolla Altis — DHA</div><div class="stars">★★★★★</div></div></div></div>
+      <div class="testcard"><div class="tq">"</div><p class="tt">The chatbot gave me exact prices for Honda Civic, Kia Sportage and MG HS. I compared all 3 and bought the Sportage. WhatsApp made it super easy!</p><div class="tau"><div class="tav">SR</div><div><div class="tnm">Sara Raza</div><div class="tdt">Bought Kia Sportage — Clifton</div><div class="stars">★★★★★</div></div></div></div>
+      <div class="testcard"><div class="tq">"</div><p class="tt">Got HBL auto loan approved in 3 days using the financing calculator. Now driving my dream Hyundai Tucson. Saved PKR 2 lakh compared to other dealers!</p><div class="tau"><div class="tav">MH</div><div><div class="tnm">Muhammad Hassan</div><div class="tdt">Financed Hyundai Tucson — Gulshan</div><div class="stars">★★★★★</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg)">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:36px"><div class="sey" style="justify-content:center">Get in Touch</div><div class="stitle">CONTACT <em>US</em></div></div>
+    <div class="contgrid">
+      <div>
+        <div class="ci"><div class="cico"><i class="fas fa-map-marker-alt"></i></div><div><div class="clbl">Showroom</div><div class="cval">Plot 12, Auto Bazar, Sohrab Goth, Karachi</div></div></div>
+        <div class="ci"><div class="cico"><i class="fas fa-phone"></i></div><div><div class="clbl">Phone</div><div class="cval"><a href="tel:+923022918861" style="color:var(--txt)">+92-302-2918861</a></div></div></div>
+        <div class="ci"><div class="cico" style="background:rgba(37,211,102,.09);border-color:rgba(37,211,102,.2)"><i class="fab fa-whatsapp" style="color:var(--green)"></i></div><div><div class="clbl">WhatsApp</div><div class="cval"><a href="https://wa.me/923022918861" target="_blank" style="color:var(--green)">+92-302-2918861</a></div></div></div>
+        <div class="ci"><div class="cico"><i class="fas fa-envelope"></i></div><div><div class="clbl">Email</div><div class="cval">info@karachiautohub.pk</div></div></div>
+        <div style="background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px">
+          <div style="font-size:10px;color:var(--txt3);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Working Hours</div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)"><span>Monday – Friday</span><span style="color:var(--gold)">9AM – 7PM</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)"><span>Saturday</span><span style="color:var(--gold)">10AM – 6PM</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0"><span>Sunday</span><span style="color:var(--txt3)">Closed</span></div>
+        </div>
+        <a href="https://wa.me/923022918861" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:linear-gradient(135deg,#25d366,#1db954);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none"><i class="fab fa-whatsapp" style="font-size:16px"></i>Chat on WhatsApp Now</a>
+      </div>
+      <div class="cform">
+        <div style="font-size:18px;font-weight:800;margin-bottom:18px">Send a Message</div>
+        <div class="fg">
+          <div class="cf"><label>Full Name</label><input id="cfn" type="text" placeholder="Your name"></div>
+          <div class="cf"><label>Phone</label><input id="cfp" type="tel" placeholder="+92 3XX XXXXXXX"></div>
+          <div class="cf"><label>Email</label><input id="cfe" type="email" placeholder="you@email.com"></div>
+          <div class="cf"><label>Enquiry</label><select id="cft"><option>Buy a Car</option><option>Financing</option><option>Test Drive</option><option>General</option></select></div>
+          <div class="cf fs"><label>Message</label><textarea id="cfm" placeholder="Tell us what you're looking for..."></textarea></div>
+        </div>
+        <button class="subbtn" onclick="sendCont()"><i class="fab fa-whatsapp"></i>Send via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap"><div class="fgrd">
+    <div class="fbrand">
+      <div class="logo"><div class="lic"><i class="fas fa-car"></i></div><div><div class="lname">Karachi Auto Hub</div><div class="ltag">Pakistan's #1 Car Market</div></div></div>
+      <p>Pakistan's most trusted platform for buying and financing cars in Karachi. 5,000+ verified listings updated daily.</p>
+      <div class="fsoc">
+        <a href="https://facebook.com" target="_blank" class="fsb"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com" target="_blank" class="fsb"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@sonuandsonishow5004" target="_blank" class="fsb"><i class="fab fa-youtube" style="color:#ff0000"></i></a>
+        <a href="https://tiktok.com" target="_blank" class="fsb"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/923022918861" target="_blank" class="fsb" style="color:var(--green);border-color:rgba(37,211,102,.28)"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="fcol"><h4>Cars</h4><ul><li><a href="#cars">All Cars</a></li><li><a href="#new-cars">New Cars</a></li><li><a href="#used-cars">Used Cars</a></li><li><a href="#compare">Comparison</a></li><li><a href="#financing">Financing</a></li></ul></div>
+    <div class="fcol"><h4>Services</h4><ul><li><a href="#">Auto Financing</a></li><li><a href="#">Car Inspection</a></li><li><a href="#">Price Valuation</a></li><li><a href="#">Test Drives</a></li><li><a href="#">Insurance</a></li></ul></div>
+    <div class="fcol"><h4>Help</h4><ul><li><a href="#contact">About Us</a></li><li><a href="#contact">Contact</a></li><li><a href="https://wa.me/923022918861" target="_blank">WhatsApp</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li></ul></div>
+  </div></div>
+  <div class="wrap"><div class="fbot"><div>© 2024 Karachi Auto Hub. All Rights Reserved.</div><div class="fbl"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a></div></div></div>
+</footer>
+
+<!-- CHATBOT -->
+<button class="cfab" onclick="toggleChat()"><i class="fas fa-robot"></i></button>
+<div class="cwin" id="cwin">
+  <div class="chd">
+    <div class="cav2"><i class="fas fa-robot"></i></div>
+    <div><div class="cnm2">AutoBot — KAH</div><div class="cst">Online</div></div>
+    <div class="cx" onclick="toggleChat()"><i class="fas fa-times"></i></div>
+  </div>
+  <div class="cmsgs" id="cmsgs">
+    <div class="cmsg bot">
+      <div class="cbub">👋 <strong>Assalamu Alaikum!</strong> I know prices for ALL cars in Karachi!<br><br>Ask me any car: <em>"Corolla price"</em>, <em>"Civic price"</em></div>
+      <div class="ct">Now</div>
+      <div class="qr">
+        <button class="qrb" onclick="sq('Corolla price')">Corolla</button>
+        <button class="qrb" onclick="sq('Civic price')">Civic</button>
+        <button class="qrb" onclick="sq('Alto price')">Alto</button>
+        <button class="qrb" onclick="sq('Sportage price')">Sportage</button>
+        <button class="qrb" onclick="sq('Best SUV')">Best SUV</button>
+        <button class="qrb" onclick="sq('Financing')">Financing</button>
+      </div>
+    </div>
+  </div>
+  <div class="cinr">
+    <input class="cinp" id="cinp" placeholder="Ask about any car..." onkeypress="if(event.key==='Enter')sendM()">
+    <button class="csnd" onclick="sendM()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+<button class="stbtn" id="stbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+<!-- CAR DETAIL OVERLAY -->
+<div class="overlay" id="carOv" onclick="cov(event,'carOv')">
+  <div class="mbox">
+    <button class="mx" onclick="cov(null,'carOv')"><i class="fas fa-times"></i></button>
+    <div class="garea">
+      <img id="gm" class="gmain" src="" alt="Car">
+      <button class="garr prev" onclick="gNav(-1)"><i class="fas fa-chevron-left"></i></button>
+      <button class="garr next" onclick="gNav(1)"><i class="fas fa-chevron-right"></i></button>
+      <div class="gtag" id="gtag">Front View</div>
+      <div class="gthmbs" id="gthmbs"></div>
+    </div>
+    <div class="mbdy">
+      <div class="mhd">
+        <div><div class="mtitle" id="mname"></div><div class="mvar" id="mvar"></div></div>
+        <div class="mprc" id="mprc"></div>
+      </div>
+      <div class="mspcs" id="mspcs"></div>
+      <div class="mdesc" id="mdesc"></div>
+      <div class="mfeats" id="mfeats"></div>
+      <div class="minf"><i class="fas fa-map-marker-alt"></i><span id="mloc"></span></div>
+      <div class="minf" style="margin-bottom:14px"><i class="fas fa-user"></i>Seller: <strong id="mseller" style="color:var(--txt);margin-left:4px"></strong></div>
+      <div class="macts">
+        <a id="mwa" href="#" target="_blank" class="awa"><i class="fab fa-whatsapp"></i>WhatsApp Inquiry</a>
+        <a id="mtd" href="#" target="_blank" class="atd"><i class="fas fa-calendar-check"></i>Book Test Drive</a>
+        <a id="mcall" href="#" class="acl"><i class="fas fa-phone"></i>Call Seller</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN OVERLAY -->
+<div class="overlay" id="loginOv" onclick="cov(event,'loginOv')">
+  <div class="mbox lbox">
+    <button class="mx" onclick="cov(null,'loginOv')"><i class="fas fa-times"></i></button>
+    <div class="mbdy">
+      <div style="font-size:20px;font-weight:800;margin-bottom:18px">Welcome to KAH</div>
+      <div class="mtabs"><button class="mtab on" onclick="mTab(this,'lf')">Sign In</button><button class="mtab" onclick="mTab(this,'rf')">Register</button></div>
+      <div id="lf">
+        <div class="cf" style="margin-bottom:12px"><label>Phone / Email</label><input id="le" type="text" placeholder="+92 3XX XXXXXXX"></div>
+        <div class="cf" style="margin-bottom:5px"><label>Password</label><input id="lp" type="password" placeholder="Password"></div>
+        <div style="text-align:right;margin-bottom:14px"><a href="#" style="font-size:12px;color:var(--gold)">Forgot?</a></div>
+        <button class="subbtn" onclick="doLogin()">Sign In <i class="fas fa-arrow-right"></i></button>
+        <div style="text-align:center;margin:12px 0;font-size:12px;color:var(--txt3)">— Or —</div>
+        <button onclick="gLogin()" style="width:100%;padding:11px;background:linear-gradient(135deg,#4285f4,#34a853);border-radius:8px;font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:none;font-family:inherit;margin-bottom:9px"><svg width="16" height="16" viewBox="0 0 18 18"><path fill="#fff" d="M9 3.48c1.69 0 2.83.73 3.48 1.34l2.54-2.48C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l2.91 2.26C4.6 5.05 6.62 3.48 9 3.48z"/><path fill="#fff" d="M17.64 9.2c0-.74-.06-1.28-.19-1.84H9v3.34h4.96c-.1.83-.64 2.08-1.84 2.92l2.84 2.2c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#fff" d="M3.88 10.78A5.54 5.54 0 0 1 3.58 9c0-.62.11-1.22.29-1.78L.96 4.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l2.92-2.26z"/><path fill="#fff" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.84-2.2c-.76.52-1.78.87-3.12.87-2.38 0-4.4-1.57-5.12-3.74L.97 13.04C2.45 15.98 5.48 18 9 18z"/></svg>Continue with Google</button>
+        <a href="https://wa.me/923022918861?text=Hello+I+want+to+login+on+Karachi+Auto+Hub" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;background:linear-gradient(135deg,#25d366,#1db954);color:#fff;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none"><i class="fab fa-whatsapp"></i>Continue with WhatsApp</a>
+      </div>
+      <div id="rf" style="display:none">
+        <div class="fg" style="margin-bottom:12px"><div class="cf"><label>Full Name</label><input id="rn" type="text" placeholder="Name"></div><div class="cf"><label>Phone</label><input id="rph" type="tel" placeholder="+92 3XX"></div></div>
+        <div class="cf" style="margin-bottom:12px"><label>Email</label><input id="re" type="email" placeholder="email"></div>
+        <div class="cf" style="margin-bottom:14px"><label>Password</label><input id="rpw" type="password" placeholder="Create password"></div>
+        <button class="subbtn" onclick="doReg()">Create Account <i class="fas fa-arrow-right"></i></button>
+        <button onclick="gLogin()" style="width:100%;padding:11px;background:linear-gradient(135deg,#4285f4,#34a853);border-radius:8px;font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:none;font-family:inherit;margin-top:9px"><svg width="16" height="16" viewBox="0 0 18 18"><path fill="#fff" d="M9 3.48c1.69 0 2.83.73 3.48 1.34l2.54-2.48C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l2.91 2.26C4.6 5.05 6.62 3.48 9 3.48z"/><path fill="#fff" d="M17.64 9.2c0-.74-.06-1.28-.19-1.84H9v3.34h4.96c-.1.83-.64 2.08-1.84 2.92l2.84 2.2c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#fff" d="M3.88 10.78A5.54 5.54 0 0 1 3.58 9c0-.62.11-1.22.29-1.78L.96 4.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l2.92-2.26z"/><path fill="#fff" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.84-2.2c-.76.52-1.78.87-3.12.87-2.38 0-4.4-1.57-5.12-3.74L.97 13.04C2.45 15.98 5.48 18 9 18z"/></svg>Sign Up with Google</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA='923022918861';
+
+// =============================================
+// CAR DATABASE — Images from Wikimedia Commons
+// using direct CDN-friendly URLs
+// =============================================
+const C=[
+// ===== TOYOTA COROLLA =====
+{id:1,nm:'Toyota Corolla Altis X',mk:'Toyota',vr:'1.6L CVT — 2023',pr:'PKR 58,00,000',pn:5800000,yr:2023,km:'14,000 km',fu:'Petrol',en:'1598cc',tr:'CVT Auto',lo:'DHA Phase 5, Karachi',bd:'feat',bl:'Featured',iN:false,sl:'Ali Motors DHA',st:'Private',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/G3Qq4/s3/toyota-corolla-2020.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/nZ0Qm/s3/toyota-corolla-2019-review.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/Pxjne/s3/toyota-corolla-sedan-2019.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/JnOWP/s3/2019-toyota-corolla-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/nx1MQ/s3/toyota-corolla-2019-engine.jpg',l:'Engine Bay'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Dashboard'}
+],
+ft:['Push Start','Reverse Camera','LED Headlights','Alloy Wheels','6 Airbags','Keyless Entry','CVT Auto'],
+ds:'Toyota Corolla X 1.6L CVT 2023 — Pakistan\'s most reliable sedan. Single owner, all services from Toyota Indus. Excellent condition, no accidents.'},
+
+{id:2,nm:'Toyota Corolla Altis Grande',mk:'Toyota',vr:'2.0L CVT — 2024 NEW',pr:'PKR 67,00,000',pn:6700000,yr:2024,km:'0 km',fu:'Petrol',en:'1998cc',tr:'CVT Auto',lo:'DHA Phase 6, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Toyota Indus Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/G3Qq4/s3/toyota-corolla-2020.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/nZ0Qm/s3/toyota-corolla-2019-review.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/Pxjne/s3/toyota-corolla-sedan-2019.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/JnOWP/s3/2019-toyota-corolla-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/nx1MQ/s3/toyota-corolla-2019-engine.jpg',l:'Engine Bay'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Dashboard'}
+],
+ft:['Sunroof','Push Start','360 Camera','LED','Cruise Control','8 Airbags','Climate Control'],
+ds:'Toyota Corolla Altis Grande 2024 brand new. Full 5-year warranty, 2000cc CVT with sunroof and full safety suite. Direct from Toyota Indus.'},
+
+// ===== TOYOTA YARIS =====
+{id:3,nm:'Toyota Yaris ATIV X',mk:'Toyota',vr:'1.5L CVT — 2023',pr:'PKR 39,50,000',pn:3950000,yr:2023,km:'16,000 km',fu:'Petrol',en:'1497cc',tr:'CVT Auto',lo:'PECHS, Karachi',bd:null,bl:null,iN:false,sl:'Toyota Plus KHI',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAYgx/s3/2020-toyota-yaris.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAYgx/s3/2020-toyota-yaris.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/nkzV8/s3/2020-toyota-yaris-sedan.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/JnOWP/s3/2019-toyota-corolla-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/nx1MQ/s3/toyota-corolla-2019-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Dashboard'}
+],
+ft:['Push Start','Reverse Camera','Alloy Wheels','LED DRL','Dual Airbags','Power Windows','CVT'],
+ds:'Toyota Yaris ATIV X 2023 — most fuel-efficient 1500cc sedan. 12–16 km/L economy. Perfect daily commute car for Karachi.'},
+
+// ===== TOYOTA FORTUNER =====
+{id:4,nm:'Toyota Fortuner Legender',mk:'Toyota',vr:'2.7L V6 AT — 2023',pr:'PKR 1,08,00,000',pn:10800000,yr:2023,km:'12,000 km',fu:'Petrol',en:'2694cc V6',tr:'6-Spd Auto',lo:'DHA Phase 8, Karachi',bd:'feat',bl:'Premium',iN:false,sl:'Premier Autos',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/JG3yP/s3/2020-toyota-fortuner.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/JG3yP/s3/2020-toyota-fortuner.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/6oqJM/s3/toyota-fortuner-2020-rear.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/Y0g3b/s3/2020-toyota-fortuner-interior.jpg',l:'7-Seat Interior'},
+{u:'https://cdn.motor1.com/images/mgl/nx1MQ/s3/toyota-corolla-2019-engine.jpg',l:'Engine Bay'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Dashboard'}
+],
+ft:['7 Seats','4WD','Sunroof','Leather','9" Screen','360 Camera','18" Alloys','8 Airbags'],
+ds:'Toyota Fortuner Legender 2023 — king of Pakistani roads. Massive 2.7L V6, 4WD, 7-seat luxury cabin. Full Toyota warranty remaining.'},
+
+// ===== TOYOTA HILUX =====
+{id:5,nm:'Toyota Hilux Revo G',mk:'Toyota',vr:'2.8L Diesel AT — 2022',pr:'PKR 1,15,00,000',pn:11500000,yr:2022,km:'28,000 km',fu:'Diesel',en:'2755cc D4D',tr:'Auto 6-Spd',lo:'Korangi, Karachi',bd:'hot',bl:'Hot Deal',iN:false,sl:'Raza Autos',st:'Private',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/eqEkO/s3/2018-toyota-hilux-invincible.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/eqEkO/s3/2018-toyota-hilux-invincible.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/MqVkk/s3/toyota-hilux-2016-rear.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/Y0g3b/s3/2020-toyota-fortuner-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/nx1MQ/s3/toyota-corolla-2019-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Dashboard'}
+],
+ft:['4WD','Diesel Turbo','Leather Seats','Sunroof','18" Alloys','Dual Airbags','Rear Cam'],
+ds:'Toyota Hilux Revo G 2022 — most powerful pickup in Pakistan. 2.8L diesel 4WD, premium interior, towing capacity 3.5 tons.'},
+
+// ===== TOYOTA PRIUS =====
+{id:6,nm:'Toyota Prius Hybrid',mk:'Toyota',vr:'1.8L Hybrid CVT — 2022',pr:'PKR 74,00,000',pn:7400000,yr:2022,km:'22,000 km',fu:'Hybrid',en:'1798cc Hybrid',tr:'CVT',lo:'Clifton, Karachi',bd:null,bl:null,iN:false,sl:'Eco Motors',st:'Private',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/KoJnP/s3/2019-toyota-prius-awd-e.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/KoJnP/s3/2019-toyota-prius-awd-e.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/xvGJz/s3/2019-toyota-prius-awd-e-rear.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/JnOWP/s3/2019-toyota-corolla-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/nx1MQ/s3/toyota-corolla-2019-engine.jpg',l:'Hybrid Engine'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Instrument Cluster'}
+],
+ft:['20+ km/L','Hybrid','Sunroof','LED','Pre-Collision','Lane Assist','8 Airbags'],
+ds:'Toyota Prius 2022 hybrid — 20+ km/L economy. Japanese imported, full options. Perfect for Karachi\'s heavy traffic.'},
+
+// ===== HONDA CIVIC =====
+{id:7,nm:'Honda Civic RS Turbo',mk:'Honda',vr:'1.5T RS CVT — 2024 NEW',pr:'PKR 79,00,000',pn:7900000,yr:2024,km:'0 km',fu:'Petrol',en:'1498cc Turbo',tr:'CVT',lo:'Clifton Block 8, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Honda Atlas KHI',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAoPg/s3/2022-honda-civic.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAoPg/s3/2022-honda-civic.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/K0oPb/s3/2022-honda-civic-sedan-rear.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'RS Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Turbo Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'Sport Dashboard'}
+],
+ft:['177HP Turbo','Honda Sensing','Sunroof','9" Screen','Wireless CarPlay','360 Camera','6 Airbags'],
+ds:'Honda Civic RS Turbo 2024 brand new — most exciting sedan. 177HP turbo, full Honda Sensing safety suite. 5-year warranty from Honda Atlas.'},
+
+{id:8,nm:'Honda Civic Oriel',mk:'Honda',vr:'1.5T Oriel CVT — 2023',pr:'PKR 72,00,000',pn:7200000,yr:2023,km:'11,000 km',fu:'Petrol',en:'1498cc Turbo',tr:'CVT',lo:'DHA Phase 4, Karachi',bd:'feat',bl:'Featured',iN:false,sl:'Kamran Motors',st:'Private',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAoPg/s3/2022-honda-civic.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAoPg/s3/2022-honda-civic.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/K0oPb/s3/2022-honda-civic-sedan-rear.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'Dashboard'}
+],
+ft:['Turbo 177HP','Honda Sensing','Sunroof','Apple CarPlay','Reverse Camera','LED Lights'],
+ds:'Honda Civic Oriel 2023 — one owner, all services at Honda Atlas. Full options with Honda Sensing. Clean interior, no accidents.'},
+
+// ===== HONDA CITY =====
+{id:9,nm:'Honda City Aspire',mk:'Honda',vr:'1.5L CVT — 2023',pr:'PKR 44,00,000',pn:4400000,yr:2023,km:'16,000 km',fu:'Petrol',en:'1498cc i-VTEC',tr:'CVT',lo:'North Nazimabad, Karachi',bd:null,bl:null,iN:false,sl:'City Auto Hub',st:'Private',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AA3xP/s3/2021-honda-city-sedan.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AA3xP/s3/2021-honda-city-sedan.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/nxjPz/s3/honda-city-2021-rear.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'Dashboard'}
+],
+ft:['Push Start','Reverse Camera','LED DRL','Alloy Wheels','4 Airbags','CarPlay','CVT'],
+ds:'Honda City Aspire 2023 — Pakistan\'s most popular compact sedan. 1.5L i-VTEC 120HP, 13–17 km/L economy. Excellent for family use in Karachi.'},
+
+{id:10,nm:'Honda City RS',mk:'Honda',vr:'1.5L CVT RS — 2024 NEW',pr:'PKR 50,00,000',pn:5000000,yr:2024,km:'0 km',fu:'Petrol',en:'1498cc',tr:'CVT',lo:'Gulshan-e-Iqbal, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Honda Atlas',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AA3xP/s3/2021-honda-city-sedan.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AA3xP/s3/2021-honda-city-sedan.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/nxjPz/s3/honda-city-2021-rear.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'RS Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'Dashboard'}
+],
+ft:['Sport Design','LED Matrix','8" Screen','Honda Sensing','Wireless CarPlay','5-Year Warranty'],
+ds:'Honda City RS 2024 brand new — sportiest City ever. RS Sport design, LED matrix headlights, Honda Sensing safety standard.'},
+
+// ===== HONDA BR-V =====
+{id:11,nm:'Honda BR-V S CVT',mk:'Honda',vr:'1.5L CVT 7-Seat — 2023',pr:'PKR 58,00,000',pn:5800000,yr:2023,km:'9,000 km',fu:'Petrol',en:'1498cc',tr:'CVT',lo:'Gulistan-e-Jauhar, Karachi',bd:null,bl:null,iN:false,sl:'Honda Palace',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/JBzkJ/s3/honda-br-v-2019.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/JBzkJ/s3/honda-br-v-2019.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/JBzkJ/s3/honda-br-v-2019.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'7-Seat Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MYoPE/s3/2022-honda-civic-interior.jpg',l:'Dashboard'}
+],
+ft:['7 Seats','CVT','Reverse Camera','LED Headlights','Push Start','Alloy Wheels','Climate Control'],
+ds:'Honda BR-V S CVT 2023 — perfect 7-seater family crossover. Spacious 3-row seating, reliable 1.5L VTEC engine for Karachi families.'},
+
+// ===== SUZUKI ALTO =====
+{id:12,nm:'Suzuki Alto VXL AGS',mk:'Suzuki',vr:'660cc AGS Auto — 2024 NEW',pr:'PKR 23,50,000',pn:2350000,yr:2024,km:'0 km',fu:'Petrol',en:'660cc EFI',tr:'AGS Auto',lo:'Orangi Town, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Pak Suzuki Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAejP/s3/suzuki-alto-2019.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAejP/s3/suzuki-alto-2019.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AAejP/s3/suzuki-alto-2019.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'660cc Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Dashboard'}
+],
+ft:['AGS Auto','18–22 km/L','Power Steering','EFI','Central Locking','ABS'],
+ds:'Suzuki Alto VXL AGS 2024 brand new — Pakistan\'s best-selling car. Ultra fuel efficient 18–22 km/L. AGS automatic gear shift.'},
+
+{id:13,nm:'Suzuki Alto VXR',mk:'Suzuki',vr:'660cc Manual — 2023',pr:'PKR 20,00,000',pn:2000000,yr:2023,km:'22,000 km',fu:'Petrol',en:'660cc EFI',tr:'Manual',lo:'Landhi, Karachi',bd:null,bl:null,iN:false,sl:'Akram Motors',st:'Private',vf:false,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAejP/s3/suzuki-alto-2019.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAejP/s3/suzuki-alto-2019.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AAejP/s3/suzuki-alto-2019.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Dashboard'}
+],
+ft:['20+ km/L','Manual','Power Steering','Power Windows','EFI','Good Condition'],
+ds:'Suzuki Alto VXR 2023 manual — single owner, all original. Regular servicing done. Best budget car in Karachi.'},
+
+// ===== SUZUKI CULTUS =====
+{id:14,nm:'Suzuki Cultus VXL AGS',mk:'Suzuki',vr:'998cc AGS — 2024 NEW',pr:'PKR 29,50,000',pn:2950000,yr:2024,km:'0 km',fu:'Petrol',en:'998cc EFI',tr:'AGS Auto',lo:'North Nazimabad, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Pak Suzuki Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/JwPKe/s3/2019-suzuki-celerio.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/JwPKe/s3/2019-suzuki-celerio.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/JwPKe/s3/2019-suzuki-celerio.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Dashboard'}
+],
+ft:['AGS Automatic','EFI 998cc','ABS','Dual Airbags','Alloy Wheels','Reverse Sensor'],
+ds:'Suzuki Cultus VXL AGS 2024 brand new. 14–17 km/L fuel economy. Most popular hatchback for Karachi families. Full 3-year warranty.'},
+
+// ===== SUZUKI SWIFT =====
+{id:15,nm:'Suzuki Swift GLX CVT',mk:'Suzuki',vr:'1.2L CVT Sport — 2024 NEW',pr:'PKR 34,50,000',pn:3450000,yr:2024,km:'0 km',fu:'Petrol',en:'1197cc',tr:'CVT Auto',lo:'Gulshan-e-Iqbal, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Pak Suzuki Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAEwP/s3/2018-suzuki-swift.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAEwP/s3/2018-suzuki-swift.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/nxkNz/s3/2018-suzuki-swift-rear.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Sport Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Sport Dashboard'}
+],
+ft:['CVT Auto','Alloy Wheels','LED Headlights','Push Start','Reverse Camera','Dual Airbags','Sport Design'],
+ds:'Suzuki Swift GLX CVT 2024 — sporty hatchback. 12–15 km/L, exciting drive dynamics. Most fun hatchback under 35 Lakh in Karachi.'},
+
+// ===== SUZUKI WAGONR =====
+{id:16,nm:'Suzuki WagonR VXL',mk:'Suzuki',vr:'998cc AGS — 2023',pr:'PKR 25,00,000',pn:2500000,yr:2023,km:'18,000 km',fu:'Petrol',en:'998cc',tr:'AGS Auto',lo:'Malir, Karachi',bd:null,bl:null,iN:false,sl:'Naveed Autos',st:'Private',vf:false,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/KoqzP/s3/2019-suzuki-wagon-r.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/KoqzP/s3/2019-suzuki-wagon-r.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/KoqzP/s3/2019-suzuki-wagon-r.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Tall-Boy Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Dashboard'}
+],
+ft:['Tall-Boy Design','Spacious Cabin','AGS Auto','14–17 km/L','Power Steering','Power Windows'],
+ds:'Suzuki WagonR VXL 2023 — tall-boy design for maximum space. Perfect Karachi city car. AGS auto, one owner, mint condition.'},
+
+// ===== KIA SPORTAGE =====
+{id:17,nm:'Kia Sportage Alpha AWD',mk:'Kia',vr:'2.0T AWD AT — 2024 NEW',pr:'PKR 94,00,000',pn:9400000,yr:2024,km:'0 km',fu:'Petrol',en:'2000cc Turbo',tr:'8-Spd Auto',lo:'DHA Phase 5, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Kia Lucky Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AA7KP/s3/2023-kia-sportage.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AA7KP/s3/2023-kia-sportage.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AA7KP/s3/2023-kia-sportage.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/6oqGM/s3/2023-kia-sportage-interior.jpg',l:'Luxury Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Turbo Engine'},
+{u:'https://cdn.motor1.com/images/mgl/6oqGM/s3/2023-kia-sportage-interior.jpg',l:'Digital Cockpit'}
+],
+ft:['AWD','236HP Turbo','Pano Sunroof','12.3" Screen','BOSE Sound','Wireless Charging','6 Airbags','Smart Cruise'],
+ds:'Kia Sportage Alpha AWD 2024 — 5-star safety rated SUV. 236HP turbo AWD, panoramic sunroof, BOSE audio. Pakistan\'s safest SUV with 5-year warranty.'},
+
+{id:18,nm:'Kia Sportage FWD AT',mk:'Kia',vr:'2.0T FWD AT — 2023',pr:'PKR 80,00,000',pn:8000000,yr:2023,km:'14,000 km',fu:'Petrol',en:'2000cc Turbo',tr:'Automatic',lo:'Gulshan-e-Iqbal, Karachi',bd:'feat',bl:'Featured',iN:false,sl:'KIA Karachi Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AA7KP/s3/2023-kia-sportage.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AA7KP/s3/2023-kia-sportage.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AA7KP/s3/2023-kia-sportage.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/6oqGM/s3/2023-kia-sportage-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/6oqGM/s3/2023-kia-sportage-interior.jpg',l:'Dashboard'}
+],
+ft:['236HP Turbo','Sunroof','12.3" Screen','Lane Assist','BOSE Sound','5-Star Safety'],
+ds:'Kia Sportage FWD 2023 — one owner, warranty valid. Full options with panoramic sunroof, digital cluster, and lane keeping assist.'},
+
+// ===== KIA PICANTO =====
+{id:19,nm:'Kia Picanto AT',mk:'Kia',vr:'1.0L Automatic — 2023',pr:'PKR 28,50,000',pn:2850000,yr:2023,km:'12,000 km',fu:'Petrol',en:'998cc',tr:'Auto 4-Spd',lo:'Bahria Town, Karachi',bd:null,bl:null,iN:false,sl:'Lucky Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/KoZPe/s3/2020-kia-picanto.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/KoZPe/s3/2020-kia-picanto.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/KoZPe/s3/2020-kia-picanto.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/MzoPJ/s3/suzuki-alto-interior.jpg',l:'Dashboard'}
+],
+ft:['Automatic','LED Lights','Reverse Camera','Push Start','Alloy Wheels','17–20 km/L'],
+ds:'Kia Picanto 2023 — stylish city car with auto transmission. 998cc, great fuel economy. Perfect for young professionals in Karachi.'},
+
+// ===== HYUNDAI TUCSON =====
+{id:20,nm:'Hyundai Tucson GLS AWD',mk:'Hyundai',vr:'2.0L AWD AT — 2024 NEW',pr:'PKR 96,00,000',pn:9600000,yr:2024,km:'0 km',fu:'Petrol',en:'2000cc',tr:'Automatic',lo:'DHA Phase 6, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Hyundai Nishat Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAkJP/s3/2022-hyundai-tucson.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAkJP/s3/2022-hyundai-tucson.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AAkJP/s3/2022-hyundai-tucson.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/nzmPz/s3/2022-hyundai-tucson-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/nzmPz/s3/2022-hyundai-tucson-interior.jpg',l:'Infotainment'}
+],
+ft:['AWD','Pano Sunroof','10.25" Screen','Wireless CarPlay','Blind Spot Monitor','LED Matrix','6 Airbags'],
+ds:'Hyundai Tucson GLS AWD 2024 — premium Korean SUV. Full AWD, panoramic sunroof, advanced safety systems. 5-year warranty from Hyundai Nishat.'},
+
+{id:21,nm:'Hyundai Tucson FWD',mk:'Hyundai',vr:'2.0L FWD AT — 2022',pr:'PKR 85,00,000',pn:8500000,yr:2022,km:'22,000 km',fu:'Petrol',en:'2000cc',tr:'Automatic',lo:'Clifton, Karachi',bd:'hot',bl:'Hot Deal',iN:false,sl:'Zain Motors',st:'Private',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAkJP/s3/2022-hyundai-tucson.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAkJP/s3/2022-hyundai-tucson.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AAkJP/s3/2022-hyundai-tucson.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/nzmPz/s3/2022-hyundai-tucson-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/nzmPz/s3/2022-hyundai-tucson-interior.jpg',l:'Dashboard'}
+],
+ft:['Sunroof','Leather Seats','CarPlay','Reverse Camera','Lane Assist','6 Airbags'],
+ds:'Hyundai Tucson FWD 2022 — single owner, full service history at Hyundai Nishat. Well maintained, no accidents, under warranty.'},
+
+// ===== HYUNDAI ELANTRA =====
+{id:22,nm:'Hyundai Elantra Comfort',mk:'Hyundai',vr:'2.0L AT — 2023',pr:'PKR 62,00,000',pn:6200000,yr:2023,km:'9,000 km',fu:'Petrol',en:'1999cc',tr:'Automatic',lo:'Gulshan, Karachi',bd:null,bl:null,iN:false,sl:'Hyundai Nishat',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AA9JP/s3/2021-hyundai-elantra.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AA9JP/s3/2021-hyundai-elantra.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AA9JP/s3/2021-hyundai-elantra.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/nzmPz/s3/2022-hyundai-tucson-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/nzmPz/s3/2022-hyundai-tucson-interior.jpg',l:'Infotainment'}
+],
+ft:['10.25" Touchscreen','Wireless CarPlay','Blind Spot Monitor','Sunroof','Leather Seats','6 Airbags'],
+ds:'Hyundai Elantra 2023 — futuristic design, 2.0L engine. Full safety suite and premium interior. 5-year warranty from Hyundai Nishat.'},
+
+// ===== MG HS =====
+{id:23,nm:'MG HS Trophy',mk:'MG',vr:'1.5T DCT Trophy — 2024 NEW',pr:'PKR 90,00,000',pn:9000000,yr:2024,km:'0 km',fu:'Petrol',en:'1498cc Turbo',tr:'DCT Automatic',lo:'DHA Phase 5, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'MG Pakistan Official',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AA2wP/s3/2021-mg-hs.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AA2wP/s3/2021-mg-hs.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AA2wP/s3/2021-mg-hs.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/Mz0PJ/s3/mg-hs-interior.jpg',l:'Trophy Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Turbo Engine'},
+{u:'https://cdn.motor1.com/images/mgl/Mz0PJ/s3/mg-hs-interior.jpg',l:'12.3" Screen'}
+],
+ft:['Pano Sunroof','12.3" WIFI Screen','Wireless Charging','360 Camera','6 Airbags','iSMART','Heated Seats'],
+ds:'MG HS Trophy 2024 — most feature-loaded SUV at its price. iSMART connected car, panoramic sunroof, premium sound. 5-year warranty.'},
+
+{id:24,nm:'MG HS Luxury',mk:'MG',vr:'1.5T DCT Luxury — 2023',pr:'PKR 83,00,000',pn:8300000,yr:2023,km:'10,000 km',fu:'Petrol',en:'1498cc Turbo',tr:'DCT',lo:'Clifton, Karachi',bd:'feat',bl:'Featured',iN:false,sl:'Ahmed Motors',st:'Private',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AA2wP/s3/2021-mg-hs.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AA2wP/s3/2021-mg-hs.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AA2wP/s3/2021-mg-hs.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/Mz0PJ/s3/mg-hs-interior.jpg',l:'Luxury Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/Mz0PJ/s3/mg-hs-interior.jpg',l:'Dashboard'}
+],
+ft:['Sunroof','Leather Seats','12" Screen','Wireless Charging','360 Camera','iSMART'],
+ds:'MG HS Luxury 2023 — single owner, full MG warranty. Best-in-class features at affordable price.'},
+
+// ===== MG ZS EV =====
+{id:25,nm:'MG ZS EV',mk:'MG',vr:'Electric SUV 177HP — 2024 NEW',pr:'PKR 1,10,00,000',pn:11000000,yr:2024,km:'0 km',fu:'Electric',en:'Electric 177HP',tr:'Single-Speed Auto',lo:'Gulshan, Karachi',bd:'new',bl:'Electric 2024',iN:true,sl:'MG Pakistan',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AA6PP/s3/2022-mg-zs-ev.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AA6PP/s3/2022-mg-zs-ev.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AA6PP/s3/2022-mg-zs-ev.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/Mz0PJ/s3/mg-hs-interior.jpg',l:'EV Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Electric Motor'},
+{u:'https://cdn.motor1.com/images/mgl/Mz0PJ/s3/mg-hs-interior.jpg',l:'Digital Cluster'}
+],
+ft:['320km Range','Fast Charging','177HP Motor','Sunroof','10.1" Display','Regen Braking','Zero Fuel Cost'],
+ds:'MG ZS EV 2024 — Pakistan\'s most popular electric SUV. 320km range, fast charging, zero fuel costs. Save PKR 30,000+ per month on fuel!'},
+
+// ===== CHANGAN ALSVIN =====
+{id:26,nm:'Changan Alsvin Lumiere',mk:'Changan',vr:'1.5L CVT Lumiere — 2024 NEW',pr:'PKR 38,00,000',pn:3800000,yr:2024,km:'0 km',fu:'Petrol',en:'1498cc',tr:'CVT Auto',lo:'Malir, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Master Motors KHI',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAR9P/s3/changan-alsvin-2020.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAR9P/s3/changan-alsvin-2020.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AAR9P/s3/changan-alsvin-2020.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/JnOWP/s3/2019-toyota-corolla-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Dashboard'}
+],
+ft:['CVT Auto','10.25" Screen','Push Start','LED Headlights','Reverse Camera','6 Airbags','Wireless CarPlay'],
+ds:'Changan Alsvin Lumiere 2024 — most value-for-money sedan. 1.5L CVT, 10.25" touchscreen, 6 airbags at unbeatable price.'},
+
+{id:27,nm:'Changan Alsvin Comfort',mk:'Changan',vr:'1.5L Manual — 2023',pr:'PKR 30,00,000',pn:3000000,yr:2023,km:'20,000 km',fu:'Petrol',en:'1498cc',tr:'Manual 5-Spd',lo:'Korangi, Karachi',bd:null,bl:null,iN:false,sl:'Tariq Motors',st:'Private',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAR9P/s3/changan-alsvin-2020.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAR9P/s3/changan-alsvin-2020.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AAR9P/s3/changan-alsvin-2020.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/JnOWP/s3/2019-toyota-corolla-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Dashboard'}
+],
+ft:['Manual 5-Speed','Power Steering','Power Windows','4 Airbags','EFI Engine','13–16 km/L'],
+ds:'Changan Alsvin Comfort 2023 — good condition, one owner. Spacious sedan with modern features at budget price.'},
+
+// ===== CHANGAN X70 =====
+{id:28,nm:'Changan X70 Pro SUV',mk:'Changan',vr:'2.0L CVT 7-Seat — 2023',pr:'PKR 68,00,000',pn:6800000,yr:2023,km:'15,000 km',fu:'Petrol',en:'1999cc',tr:'CVT Auto',lo:'DHA Phase 2, Karachi',bd:'hot',bl:'Hot Deal',iN:false,sl:'Master Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/JG3kP/s3/2020-changan-cs75-plus.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/JG3kP/s3/2020-changan-cs75-plus.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/JG3kP/s3/2020-changan-cs75-plus.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/JnOWP/s3/2019-toyota-corolla-interior.jpg',l:'7-Seat Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Infotainment'}
+],
+ft:['7 Seats','2.0L CVT','Sunroof','12" Screen','360 Camera','6 Airbags','Leather Seats'],
+ds:'Changan X70 Pro 2023 — affordable 7-seater SUV. 2.0L CVT, sunroof, full luxury features. Best 7-seater under 70 Lakh in Karachi.'},
+
+// ===== HAVAL H6 =====
+{id:29,nm:'Haval H6 Hybrid',mk:'Haval',vr:'1.5T Hybrid DCT — 2024 NEW',pr:'PKR 1,05,00,000',pn:10500000,yr:2024,km:'0 km',fu:'Hybrid',en:'1497cc Turbo Hybrid',tr:'DCT Auto',lo:'Bahria Town, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Haval Pakistan',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AAqJP/s3/2021-haval-h6.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AAqJP/s3/2021-haval-h6.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AAqJP/s3/2021-haval-h6.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/JnOWP/s3/2019-toyota-corolla-interior.jpg',l:'Luxury Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Hybrid Engine'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Dual Screen'}
+],
+ft:['Hybrid Engine','Dual 12.3" Screens','360 Camera','Pano Sunroof','Harman Kardon','Massage Seats','ADAS Safety'],
+ds:'Haval H6 Hybrid 2024 — most luxurious SUV under 1.1Cr. Twin 12.3" screens, Harman Kardon audio, massage seats, hybrid efficiency.'},
+
+// ===== PROTON =====
+{id:30,nm:'Proton Saga AT',mk:'Proton',vr:'1.3L Automatic — 2024 NEW',pr:'PKR 28,00,000',pn:2800000,yr:2024,km:'0 km',fu:'Petrol',en:'1332cc',tr:'Auto 4-Spd',lo:'Gulshan-e-Iqbal, Karachi',bd:'new',bl:'New 2024',iN:true,sl:'Al-Haj FAW Motors',st:'Dealer',vf:true,
+imgs:[
+{u:'https://cdn.motor1.com/images/mgl/AA4zP/s3/proton-saga-2019.jpg',l:'Front View'},
+{u:'https://cdn.motor1.com/images/mgl/AA4zP/s3/proton-saga-2019.jpg',l:'Side View'},
+{u:'https://cdn.motor1.com/images/mgl/AA4zP/s3/proton-saga-2019.jpg',l:'Rear View'},
+{u:'https://cdn.motor1.com/images/mgl/JnOWP/s3/2019-toyota-corolla-interior.jpg',l:'Interior'},
+{u:'https://cdn.motor1.com/images/mgl/Z4JnO/s3/honda-civic-engine.jpg',l:'Engine'},
+{u:'https://cdn.motor1.com/images/mgl/KY8oP/s3/toyota-corolla-2019-interior.jpg',l:'Dashboard'}
+],
+ft:['Automatic','LED Headlights','7" Touchscreen','Reverse Camera','Push Start','ABS+EBD'],
+ds:'Proton Saga 2024 — Malaysian engineering at Pakistani price. 1.3L auto with 7" touchscreen and modern safety. Great value sedan.'},
+];
+
+// =========== FALLBACK IMAGES (car type based) ===========
+// These are used if motor1 CDN images fail
+const FB={
+ Toyota:'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=80',
+ Honda:'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=600&q=80',
+ Suzuki:'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&q=80',
+ Kia:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80',
+ Hyundai:'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=80',
+ MG:'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=80',
+ Changan:'https://images.unsplash.com/photo-1542362567-b07e54358753?w=600&q=80',
+ Haval:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80',
+ Proton:'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80',
+};
+
+function imgErr(el,mk){el.src=FB[mk]||'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80';}
+
+let gal=[],gi=0,aCat='all';
+function fmtP(n){if(n>=10000000)return'PKR '+(n/10000000).toFixed(2)+' Cr';if(n>=100000)return'PKR '+(n/100000).toFixed(1)+'L';return'PKR '+n.toLocaleString();}
+
+function card(c){
+  const bc={feat:'bf2',new:'bn',hot:'bh'};
+  return`<div class="ccard" onclick="showCar(${c.id})">
+    <div class="cimg">
+      <img src="${c.imgs[0].u}" alt="${c.nm}" loading="lazy" onerror="imgErr(this,'${c.mk}')">
+      ${c.bd?`<span class="cbdg ${bc[c.bd]}">${c.bl}</span>`:''}
+      <div class="chrt" onclick="event.stopPropagation();this.classList.toggle('liked');this.innerHTML=this.classList.contains('liked')?'<i class=\\'fas fa-heart\\'></i>':'<i class=\\'far fa-heart\\'></i>'"><i class="far fa-heart"></i></div>
+      <div class="cpc"><i class="fas fa-images"></i>${c.imgs.length} Photos</div>
+    </div>
+    <div class="cbody">
+      <div class="csel">
+        <div class="sav">${c.sl[0]}</div>
+        <div><div class="snm">${c.sl}</div><div class="stp">${c.st}</div></div>
+        ${c.vf?'<div class="sver"><i class="fas fa-check-circle"></i>Verified</div>':''}
+      </div>
+      <div class="cnm">${c.nm}</div>
+      <div class="cvar">${c.vr}</div>
+      <div class="cprc">${c.pr}</div>
+      <div class="cspc">
+        <div class="sm"><i class="fas fa-calendar"></i>${c.yr}</div>
+        <div class="sm"><i class="fas fa-tachometer-alt"></i>${c.km}</div>
+        <div class="sm"><i class="fas fa-gas-pump"></i>${c.fu}</div>
+        <div class="sm"><i class="fas fa-cogs"></i>${c.en}</div>
+        <div class="sm"><i class="fas fa-car-side"></i>${c.tr}</div>
+      </div>
+      <div class="cloc"><i class="fas fa-map-marker-alt"></i>${c.lo}</div>
+      <div class="cacts">
+        <button class="cwa" onclick="event.stopPropagation();cWA(${c.id})"><i class="fab fa-whatsapp"></i>WhatsApp</button>
+        <button class="cvw" onclick="event.stopPropagation();showCar(${c.id})"><i class="fas fa-images"></i>${c.imgs.length} Photos</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function rG(id,arr){const el=document.getElementById(id);if(!el)return;el.innerHTML=arr.length?arr.map(card).join(''):`<div class="nores"><i class="fas fa-car-side"></i><h3>No cars found</h3><p>Try different filters.</p></div>`;}
+
+function renderAll(){
+  let arr=C.slice();
+  if(aCat==='other')arr=arr.filter(c=>!['toyota','honda','suzuki','kia','hyundai','mg','changan'].includes(c.mk.toLowerCase()));
+  else if(aCat!=='all')arr=arr.filter(c=>c.mk.toLowerCase()===aCat);
+  rG('allG',arr);
+}
+function renderNew(){rG('newG',C.filter(c=>c.iN));}
+function renderUsed(){rG('usedG',C.filter(c=>!c.iN));}
+renderAll();renderNew();renderUsed();
+
+function catF(cat,btn){aCat=cat;document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');renderAll();}
+function bFilter(b){aCat=b.toLowerCase();document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('on'));renderAll();document.getElementById('cars').scrollIntoView({behavior:'smooth'});}
+
+// ===== SEARCH =====
+function doSearch(){
+  const mk=document.getElementById('sm').value.toLowerCase();
+  const md=document.getElementById('smd').value.toLowerCase();
+  const yr=document.getElementById('sy').value;
+  const bd=document.getElementById('sb').value;
+  const fu=document.getElementById('sf2').value.toLowerCase();
+  const tr=document.getElementById('st').value.toLowerCase();
+  const sc=document.getElementById('sc').value;
+  const has=mk||md||yr||bd||fu||tr||sc;
+  if(!has){document.getElementById('srb').style.display='none';aCat='all';renderAll();document.getElementById('cars').scrollIntoView({behavior:'smooth'});return;}
+  let res=C.filter(c=>{
+    if(mk&&!c.mk.toLowerCase().includes(mk))return false;
+    if(md&&!c.nm.toLowerCase().includes(md)&&!c.vr.toLowerCase().includes(md))return false;
+    if(yr==='old'&&c.yr>2019)return false;
+    if(yr&&yr!=='old'&&c.yr!==+yr)return false;
+    if(bd){const[lo,hi]=bd.split('-').map(Number);if(c.pn<lo||c.pn>hi)return false;}
+    if(fu&&!c.fu.toLowerCase().includes(fu))return false;
+    if(tr&&!c.tr.toLowerCase().includes(tr))return false;
+    if(sc==='new'&&!c.iN)return false;
+    if(sc==='used'&&c.iN)return false;
+    return true;
+  });
+  const srb=document.getElementById('srb');
+  srb.style.display='flex';
+  srb.innerHTML=`<i class="fas fa-search"></i>Search Results — <strong style="margin-left:4px">${res.length} car${res.length!==1?'s':''} found</strong>`;
+  rG('allG',res);
+  document.getElementById('cars').scrollIntoView({behavior:'smooth'});
+}
+function clearSearch(){['sm','smd','sy','sb','sf2','st','sc'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('srb').style.display='none';aCat='all';document.querySelectorAll('.ftab').forEach((t,i)=>t.classList.toggle('on',i===0));renderAll();}
+function stb(btn){document.querySelectorAll('.stab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');}
+
+// ===== CAR DETAIL =====
+function showCar(id){
+  const c=C.find(x=>x.id===id);if(!c)return;
+  gal=c.imgs;gi=0;setGI();
+  document.getElementById('gthmbs').innerHTML=c.imgs.map((im,i)=>`<img src="${im.u}" class="gth${i===0?' on':''}" onclick="setG(${i})" alt="${im.l}" loading="lazy" onerror="imgErr(this,'${c.mk}')">`).join('');
+  document.getElementById('mname').textContent=c.nm;
+  document.getElementById('mvar').textContent=c.vr;
+  document.getElementById('mprc').textContent=c.pr;
+  document.getElementById('mloc').textContent=c.lo;
+  document.getElementById('mseller').textContent=`${c.sl} (${c.st})`;
+  document.getElementById('mdesc').textContent=c.ds;
+  document.getElementById('mspcs').innerHTML=`
+    <div class="mspc"><i class="fas fa-calendar"></i><div class="mspc-l">Year</div><div class="mspc-v">${c.yr}</div></div>
+    <div class="mspc"><i class="fas fa-tachometer-alt"></i><div class="mspc-l">Mileage</div><div class="mspc-v">${c.km}</div></div>
+    <div class="mspc"><i class="fas fa-gas-pump"></i><div class="mspc-l">Fuel</div><div class="mspc-v">${c.fu}</div></div>
+    <div class="mspc"><i class="fas fa-cogs"></i><div class="mspc-l">Engine</div><div class="mspc-v">${c.en}</div></div>
+    <div class="mspc"><i class="fas fa-car-side"></i><div class="mspc-l">Trans</div><div class="mspc-v">${c.tr}</div></div>
+    <div class="mspc"><i class="fas fa-map-marker-alt"></i><div class="mspc-l">Area</div><div class="mspc-v">${c.lo.split(',')[0]}</div></div>`;
+  document.getElementById('mfeats').innerHTML=c.ft.map(f=>`<span class="mfeat">${f}</span>`).join('');
+  const w1=`I'm interested in *${c.nm}* (${c.vr}) at *${c.pr}* on Karachi Auto Hub.\nLocation: ${c.lo}\nPlease share details.`;
+  const w2=`I want to book a *Test Drive* for *${c.nm}* (${c.vr}) at *${c.pr}*.\nLocation: ${c.lo}`;
+  document.getElementById('mwa').href=`https://wa.me/${WA}?text=${encodeURIComponent(w1)}`;
+  document.getElementById('mtd').href=`https://wa.me/${WA}?text=${encodeURIComponent(w2)}`;
+  document.getElementById('mcall').href=`tel:+${WA}`;
+  openOv('carOv');
+}
+function setGI(){const im=gal[gi];const el=document.getElementById('gm');el.src=im.u;el.onerror=()=>{el.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80';};document.getElementById('gtag').textContent=im.l;document.querySelectorAll('.gth').forEach((t,i)=>t.classList.toggle('on',i===gi));}
+function setG(i){gi=i;setGI();}
+function gNav(d){gi=(gi+d+gal.length)%gal.length;setGI();}
+function cWA(id){const c=C.find(x=>x.id===id);if(!c)return;const m=`Hi! Interested in *${c.nm}* (${c.vr}) at *${c.pr}* — Karachi Auto Hub. Location: ${c.lo}. Please send more info.`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,'_blank');}
+
+// ===== FINANCING =====
+function calcE(){
+  const p=+document.getElementById('fp').value,d=+document.getElementById('fd').value,t=+document.getElementById('ft').value,r=+document.getElementById('fi').value;
+  const da=p*d/100,ln=p-da,mr=r/100/12,n=t*12;
+  const emi=ln*mr*Math.pow(1+mr,n)/(Math.pow(1+mr,n)-1);
+  document.getElementById('fpv').textContent=fmtP(p);
+  document.getElementById('fdv').textContent=`${d}% — ${fmtP(da)}`;
+  document.getElementById('ftv').textContent=`${t} Year${t>1?'s':''}`;
+  document.getElementById('fiv').textContent=`${r}% p.a.`;
+  document.getElementById('emiV').innerHTML=`${fmtP(Math.round(emi/1000)*1000)} <span>/ month</span>`;
+  ['fp','fd','ft','fi'].forEach(id=>{const el=document.getElementById(id);const pct=(el.value-el.min)/(el.max-el.min)*100;el.style.background=`linear-gradient(90deg,var(--gold) ${pct}%,rgba(200,208,224,.1) ${pct}%)`;});
+}
+calcE();
+function applyF(){const p=+document.getElementById('fp').value,d=+document.getElementById('fd').value,t=+document.getElementById('ft').value,r=+document.getElementById('fi').value;const da=p*d/100,ln=p-da,mr=r/100/12,n=t*12;const emi=Math.round(ln*mr*Math.pow(1+mr,n)/(Math.pow(1+mr,n)-1)/1000)*1000;const m=`*Auto Financing — Karachi Auto Hub*\n\n🚗 Car Price: ${fmtP(p)}\n💵 Down: ${d}% = ${fmtP(da)}\n🏦 Loan: ${fmtP(ln)}\n📅 Tenure: ${t} Yrs\n📊 Rate: ${r}%\n💳 EMI: ${fmtP(emi)}/month\n\nPlease process my financing application.`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,'_blank');}
+
+// ===== CONTACT =====
+function sendCont(){const n=document.getElementById('cfn').value||'N/A',p=document.getElementById('cfp').value||'N/A',e=document.getElementById('cfe').value||'N/A',t=document.getElementById('cft').value,m=document.getElementById('cfm').value||'No message';const msg=`*New Inquiry — Karachi Auto Hub*\n\n👤 Name: ${n}\n📞 Phone: ${p}\n📧 Email: ${e}\n📋 Type: ${t}\n💬 Message: ${m}`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');}
+
+// ===== CHATBOT =====
+const CBD={
+  'corolla':{p:'PKR 55L–70L',v:'X 1.6L CVT, 2.0 Grande',e:'1598cc/1998cc',ec:'12–14 km/L'},
+  'yaris':{p:'PKR 33L–42L',v:'ATIV MT/CVT, ATIV X CVT',e:'1497cc',ec:'12–16 km/L'},
+  'fortuner':{p:'PKR 1.0Cr–1.2Cr',v:'2.7 VVT-i, Legender',e:'2694cc V6',ec:'8–11 km/L'},
+  'hilux':{p:'PKR 1.0Cr–1.3Cr',v:'Revo G, Revo V, Rocco',e:'2755cc Diesel',ec:'10–13 km/L'},
+  'prius':{p:'PKR 65L–80L',v:'1.8 Hybrid, PHV',e:'1798cc Hybrid',ec:'20–25 km/L'},
+  'civic':{p:'PKR 70L–80L',v:'Oriel 1.5T, RS 1.5T',e:'1498cc Turbo',ec:'10–13 km/L'},
+  'city':{p:'PKR 40L–52L',v:'Aspire 1.5, RS 1.5',e:'1498cc',ec:'13–17 km/L'},
+  'br-v':{p:'PKR 55L–62L',v:'S CVT 7-Seat',e:'1498cc',ec:'12–14 km/L'},
+  'alto':{p:'PKR 18L–24L',v:'VX, VXR, VXL AGS',e:'660cc EFI',ec:'18–22 km/L'},
+  'cultus':{p:'PKR 25L–30L',v:'VXR, VXL AGS',e:'998cc',ec:'14–17 km/L'},
+  'swift':{p:'PKR 30L–36L',v:'GL MT, GLX CVT',e:'1197cc',ec:'12–15 km/L'},
+  'wagonr':{p:'PKR 22L–28L',v:'VXR, VXL AGS',e:'998cc',ec:'14–17 km/L'},
+  'sportage':{p:'PKR 78L–96L',v:'FWD AT, AWD Alpha',e:'2000cc Turbo',ec:'9–12 km/L'},
+  'picanto':{p:'PKR 26L–32L',v:'1.0 MT, 1.0 AT',e:'998cc',ec:'16–20 km/L'},
+  'tucson':{p:'PKR 83L–98L',v:'FWD, AWD GLS',e:'2000cc',ec:'9–12 km/L'},
+  'elantra':{p:'PKR 58L–65L',v:'Comfort AT',e:'1999cc',ec:'11–14 km/L'},
+  'mg hs':{p:'PKR 80L–92L',v:'Standard, Luxury, Trophy',e:'1498cc Turbo DCT',ec:'9–12 km/L'},
+  'mg zs':{p:'PKR 1.05Cr–1.15Cr',v:'ZS EV Electric',e:'Electric 177HP',ec:'320km range'},
+  'alsvin':{p:'PKR 28L–40L',v:'Comfort MT, Lumiere CVT',e:'1498cc',ec:'13–16 km/L'},
+  'x70':{p:'PKR 64L–72L',v:'2.0L CVT 7-Seat',e:'1999cc',ec:'10–13 km/L'},
+  'h6':{p:'PKR 1.0Cr–1.1Cr',v:'1.5T Hybrid DCT',e:'1497cc Hybrid',ec:'15–20 km/L'},
+  'saga':{p:'PKR 25L–30L',v:'1.3 MT, 1.3 AT',e:'1332cc',ec:'14–17 km/L'},
+};
+function botR(m){
+  const lm=m.toLowerCase();
+  for(const[k,d]of Object.entries(CBD)){if(lm.includes(k)){return`🚗 <strong>${k.toUpperCase()}</strong><br><br>💰 <strong>Price:</strong> ${d.p}<br>📋 <strong>Variants:</strong> ${d.v}<br>⚙️ <strong>Engine:</strong> ${d.e}<br>⛽ <strong>Economy:</strong> ${d.ec}<br><br><a href="https://wa.me/${WA}?text=I+want+info+on+${encodeURIComponent(k)}" target="_blank" style="color:var(--green)"><i class="fab fa-whatsapp"></i> Ask on WhatsApp</a>`;}}
+  if(lm.match(/under\s*20|20\s*lakh/))return'💰 <strong>Under PKR 20 Lakh:</strong><br>1. Suzuki Alto VX – PKR 18L<br>2. Suzuki Alto VXR – PKR 20L';
+  if(lm.match(/under\s*30|30\s*lakh/))return'🏷️ <strong>Best Under PKR 30 Lakh:</strong><br>1. Alto VXL AGS – PKR 23L<br>2. WagonR VXL – PKR 25L<br>3. Cultus VXL – PKR 28L<br>4. Kia Picanto – PKR 28L<br>5. Proton Saga – PKR 28L';
+  if(lm.match(/under\s*50|50\s*lakh/))return'🏷️ <strong>Best Under PKR 50 Lakh:</strong><br>1. Yaris ATIV X – PKR 39L<br>2. Alsvin Lumiere – PKR 38L<br>3. Swift GLX – PKR 34L<br>4. Honda City – PKR 44L';
+  if(lm.match(/suv|jeep/))return'🚙 <strong>Best SUVs in Karachi:</strong><br>1. Kia Sportage – PKR 78–94L ⭐<br>2. Hyundai Tucson – PKR 83–96L<br>3. MG HS Trophy – PKR 80–90L<br>4. Haval H6 Hybrid – PKR 1.0–1.1Cr<br>5. Toyota Fortuner – PKR 1.0–1.2Cr<br>6. MG ZS EV – Electric!';
+  if(lm.match(/electric|ev/))return'⚡ <strong>Electric Cars:</strong><br>1. MG ZS EV – PKR 1.1Cr (320km range)<br><br>Save PKR 30,000+/month on fuel!';
+  if(lm.match(/hybrid/))return'🌿 <strong>Hybrid Cars:</strong><br>1. Toyota Prius – PKR 65–80L (20+ km/L)<br>2. Haval H6 Hybrid – PKR 1.0–1.1Cr';
+  if(lm.match(/financ|loan|installment|emi|qist/))return`🏦 <strong>Auto Financing:</strong><br>• Loan: PKR 5L–1Cr<br>• Tenure: 1–5 Years<br>• Rate: 13%+ p.a.<br>• Approval: 48 hours<br><br><a href="https://wa.me/${WA}?text=I+want+auto+financing" target="_blank" style="color:var(--green)"><i class="fab fa-whatsapp"></i> Apply Now</a>`;
+  if(lm.match(/hello|hi|salam|assalam/))return'👋 <strong>Assalamu Alaikum!</strong><br><br>I know prices for ALL cars in Karachi! Ask me any car name + "price".';
+  return'🤔 Try asking:<br>• <strong>Car name:</strong> "Alto price", "Corolla price"<br>• <strong>Budget:</strong> "Under 30 lakh"<br>• <strong>Type:</strong> "Best SUV", "Hybrid"<br>• <strong>Finance:</strong> "Installment plan"';
+}
+function sq(t){document.getElementById('cinp').value=t;sendM();}
+function sendM(){
+  const inp=document.getElementById('cinp'),msg=inp.value.trim();if(!msg)return;
+  const ms=document.getElementById('cmsgs'),now=new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'});
+  ms.innerHTML+=`<div class="cmsg usr"><div class="cbub">${msg}</div><div class="ct">${now}</div></div>`;
+  inp.value='';ms.scrollTop=ms.scrollHeight;
+  const tp=document.createElement('div');tp.className='cmsg bot';tp.innerHTML='<div class="cbub"><div class="typing"><span></span><span></span><span></span></div></div>';
+  ms.appendChild(tp);ms.scrollTop=ms.scrollHeight;
+  setTimeout(()=>{ms.removeChild(tp);ms.innerHTML+=`<div class="cmsg bot"><div class="cbub">${botR(msg)}</div><div class="ct">${now}</div></div>`;ms.scrollTop=ms.scrollHeight;},600+Math.random()*350);
+}
+function toggleChat(){document.getElementById('cwin').classList.toggle('on');}
+
+// ===== OVERLAYS =====
+function openOv(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function cov(e,id){if(!e||e.target===document.getElementById(id)){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}}
+function mTab(btn,fid){btn.closest('.mtabs').querySelectorAll('.mtab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');document.getElementById('lf').style.display=fid==='lf'?'block':'none';document.getElementById('rf').style.display=fid==='rf'?'block':'none';}
+function doLogin(){const e=document.getElementById('le').value,p=document.getElementById('lp').value;if(!e||!p){alert('Enter email/phone and password.');return;}alert(`Welcome back! Logged in as ${e}`);cov(null,'loginOv');}
+function doReg(){const n=document.getElementById('rn').value,p=document.getElementById('rph').value,e=document.getElementById('re').value;if(!n||!p||!e){alert('Fill all fields.');return;}const m=`*New Registration — KAH*\nName: ${n}\nPhone: ${p}\nEmail: ${e}`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,'_blank');cov(null,'loginOv');}
+function gLogin(){window.open(`https://wa.me/${WA}?text=${encodeURIComponent('I want to register/login on Karachi Auto Hub')}`,'_blank');}
+
+// ===== THEME =====
+let dark=true;
+function toggleTheme(){dark=!dark;document.body.classList.toggle('light',!dark);document.getElementById('thbtn').innerHTML=dark?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';}
+
+// ===== MISC =====
+window.addEventListener('scroll',()=>{document.getElementById('stbtn').classList.toggle('show',scrollY>400);});
+function openMM(){const m=document.getElementById('mmenu');m.style.display='flex';setTimeout(()=>m.classList.add('open'),10);}
+function closeMM(){const m=document.getElementById('mmenu');m.classList.remove('open');setTimeout(()=>m.style.display='none',400);}
+document.getElementById('mmenu').style.display='none';
+</script>
+</body>
+</html>
